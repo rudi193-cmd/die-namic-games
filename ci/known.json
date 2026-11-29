@@ -319,6 +319,36 @@
       "where": "boxes/looks/results/page.md",
       "what": "pot/: not there",
       "why": "a passage the looks box served from Die-Namic's own boxes/MEMORY.md, quoted as it stands; the link is relative to that file's folder and holds there, not beside boxes/looks/results/"
+    },
+    {
+      "group": "link",
+      "where": "ui/lantern-fair.html",
+      "what": "map-symbols/${s.set}/${s.name}.png: not there",
+      "why": "a JavaScript template literal filled in the browser with a symbol's set and name, not a file path; the art it names is fetched by map-symbols/fetch_symbols.py and never committed"
+    },
+    {
+      "group": "link",
+      "where": "ui/map-maker.html",
+      "what": "map-symbols/${s.set}/${s.name}.png: not there",
+      "why": "a JavaScript template literal filled in the browser with a symbol's set and name, not a file path; the art it names is fetched by map-symbols/fetch_symbols.py and never committed"
+    },
+    {
+      "group": "link",
+      "where": "ui/map-maker.html",
+      "what": "map-symbols/${set.id}/${esc(n)}.png: not there",
+      "why": "a JavaScript template literal filled in the browser with a symbol's set and name, not a file path; the art it names is fetched by map-symbols/fetch_symbols.py and never committed"
+    },
+    {
+      "group": "link",
+      "where": "ui/map-maker.html",
+      "what": "map-symbols/${sym.set}/${esc(sym.name)}.png: not there",
+      "why": "a JavaScript template literal filled in the browser with a symbol's set and name, not a file path; the art it names is fetched by map-symbols/fetch_symbols.py and never committed"
+    },
+    {
+      "group": "link",
+      "where": "ui/table.html",
+      "what": "map-symbols/${s.set}/${s.name}.png: not there",
+      "why": "a JavaScript template literal filled in the browser with a symbol's set and name, not a file path; the art it names is fetched by map-symbols/fetch_symbols.py and never committed"
     }
   ]
 }

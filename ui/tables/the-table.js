@@ -332,13 +332,15 @@ function showMap(w) {
   panel.parentElement.hidden = !m;
   if (!m) return;
   const here = sc ? ((w.places.find((p) => p.id === sc.place) || {}).name || "").toLowerCase() : "";
-  const tiles = mapTiles(m);
-  let svg = FAIR_DEFS;
+  const tiles = mapTiles(m), ground = mapGround(m), symbols = mapSymbols(m), set = m.set || "fair";
+  let svg = FAIR_DEFS + MAP_DEFS;
+  for (const g of ground.values()) svg += groundG(g, set);
   for (const t of tiles.values()) svg += tileG(t.x, t.y, t.id, t.rot, t.stalls, "", t.set);
+  for (const s of symbols.values()) svg += symbolG(s, set);
   let lit = null;
   const labels = [];
   for (const p of m.places) {
-    const at = placeAt(tiles, p.at);
+    const at = placeAt(tiles, p.at, symbols);
     if (!at) continue;
     const on = p.name.toLowerCase() === here;
     if (on) lit = at.t;
@@ -347,7 +349,7 @@ function showMap(w) {
   svg += labelsSVG(labels);
   panel.innerHTML = `<div class="fb-wrap" id="tbl-map" style="height:280px"><svg class="fb-svg" id="tbl-map-svg">${svg}</svg></div><p class="note" style="margin:6px 0 0">${here && lit ? `Tonight's scene is at <b>${esc(m.places.find((p) => p.name.toLowerCase() === here).name)}</b>.` : here ? "This scene's place isn't on the map yet: name it in the map maker." : ""}</p>`;
   const b = new FairBoard(document.getElementById("tbl-map-svg"), document.getElementById("tbl-map"), () => {}, { min: 500 });
-  b.fit(tiles.values());
+  b.fit([...tiles.values(), ...ground.values(), ...symbols.values()]);
   if (lit) b.centre(lit.x, lit.y, Math.min(b.view.w, 560));
   b.apply();
 }

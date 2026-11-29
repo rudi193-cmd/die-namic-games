@@ -272,10 +272,46 @@ function landmarks(id, set = "fair") {
   if (ends.includes("landing")) out.push({ k: "ld", kind: "landing", at: [50, 74] });
   return out.map((l) => ({ ...l, kind: named[l.kind] || l.kind }));
 }
+/* What a map holds beside the fair's tiles: ground, a square painted one of a
+   few kinds, and symbols, one a square, from the sets map-symbols/fetch_symbols.py
+   fetches (GAME.symbolSets; none fetched, none offered, and a symbol a map names
+   shows as a ring with its name). The art is black line on clear ground: each
+   look gives the ground its colours, and the line work its ink and its fill. */
+const GROUNDS = ["floor", "wall", "water", "grass", "sand", "forest", "rock"];
+const MAP_LOOK = {
+  fair: { ink: "#ffe7a8", fill: "#3a3654", floor: "#6e5a86", wall: "#25223a", water: "#1d6f8a", grass: "#3f6e5c", sand: "#a98a5f", forest: "#2c5547", rock: "#585070" },
+  cellar: { ink: "#f3dcaa", fill: "#4a2f18", floor: "#6e4b2c", wall: "#24170e", water: "#2f7276", grass: "#5f6e36", sand: "#a57a43", forest: "#45572d", rock: "#5c4838" },
+  ironworks: { ink: "#ffb571", fill: "#2a323a", floor: "#4b5560", wall: "#1b2126", water: "#2a617d", grass: "#4e645a", sand: "#877c68", forest: "#3a5148", rock: "#66727e" },
+};
+const lookOf = (set) => MAP_LOOK[set] || MAP_LOOK.fair;
+/* black becomes the look's ink and white its fill, by how light each pixel is; what was clear stays clear */
+const MAP_DEFS = `<defs>${Object.entries(MAP_LOOK).map(([id, L]) => {
+  const c = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), a = c(L.ink), b = c(L.fill);
+  const rows = [0, 1, 2].map((i) => { const d = b[i] - a[i]; return [0.2126 * d, 0.7152 * d, 0.0722 * d, 0, a[i]].map((n) => n.toFixed(4)).join(" "); });
+  return `<filter id="ink-${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${rows.join(" ")} 0 0 0 1 0"/></filter>`;
+}).join("")}</defs>`;
+const SYMBOL_SETS = (typeof GAME !== "undefined" && GAME.symbolSets) || [];
+const haveSymbol = (set, name) => SYMBOL_SETS.some((k) => k.id === set && k.symbols.includes(name));
+/* a symbol's name as a person reads it, and how many squares its art covers: Altar1x1 is an altar, TableLong2x1 a table long, two squares wide */
+const symbolName = (n) => n.replace(/\dx\d(_\d+)?$/, "").replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase();
+const symbolSize = (n) => { const m = /(\d)x(\d)(_\d+)?$/.exec(n); return m ? [+m[1], +m[2]] : [1, 1]; };
+const groundG = (g, set) => `<rect x="${g.x * 100}" y="${g.y * 100}" width="100" height="100" fill="${lookOf(set)[g.kind] || "none"}"/>`;
+/* a symbol on its square, turned about that square's middle; one wider than a square runs on from it */
+function symbolG(s, set, extra = "") {
+  const cx = s.x * 100 + 50, cy = s.y * 100 + 50, L = lookOf(set);
+  if (!/^[a-z0-9-]+$/.test(s.set) || !/^[A-Za-z0-9_]+$/.test(s.name) || !haveSymbol(s.set, s.name))
+    return `<g ${extra}><circle cx="${cx}" cy="${cy}" r="34" fill="none" stroke="${L.ink}" stroke-width="3" stroke-dasharray="6 5"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${L.ink}">${esc(symbolName(s.name).slice(0, 9))}</text></g>`;
+  const [w, h] = symbolSize(s.name);
+  return `<image href="map-symbols/${s.set}/${s.name}.png" x="${s.x * 100 + 7}" y="${s.y * 100 + 7}" width="${w * 100 - 14}" height="${h * 100 - 14}" filter="url(#ink-${MAP_LOOK[set] ? set : "fair"})" transform="rotate(${s.rot * 90} ${cx} ${cy})" ${extra}/>`;
+}
+const mapGround = (map) => new Map((map.ground || []).map(([x, y, kind]) => [key(x, y), { x, y, kind }]));
+const mapSymbols = (map) => new Map((map.symbols || []).map(([x, y, set, name, rot]) => [key(x, y), { x, y, set, name, rot }]));
 /* a map's tiles as the board holds them, and its named places by where they are */
 function mapTiles(map) { const set = map.set || "fair"; return new Map(map.tiles.map(([x, y, id, rot]) => [key(x, y), { x, y, id, rot, set, stalls: stallsOf(id).map((s) => ({ ...s, good: null })) }])); }
-function placeAt(tiles, at) {
+function placeAt(tiles, at, symbols) {
   const [k, lk] = at.split(":"), t = tiles.get(k);
+  /* a symbol is a place too: "x,y:s", its point the middle of its square */
+  if (lk === "s") { const s = symbols && symbols.get(k); return s ? { t: s, lm: { k: "s", kind: symbolName(s.name), at: [50, 50] }, pt: [s.x * 100 + 50, s.y * 100 + 50] } : null; }
   if (!t) return null;
   const lm = landmarks(t.id, t.set).find((l) => l.k === lk);
   return lm ? { t, lm, pt: onBoard(t, ...lm.at) } : null;
