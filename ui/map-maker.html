@@ -795,8 +795,10 @@ function labelsSVG(items) {
 
 /* The map maker: a town laid with the fair's tiles, for a story's world.
    Deal one from seed words (the same words deal the same town), or lay it by
-   hand: pick a tile, tap a spot, tap it to turn, Place; every edge it touches
-   must match. Lift takes a tile back up. Name puts a name on a square, a well,
+   hand: pick a tile, tap a spot, tap it to turn, Place. A map is not the tile
+   game: a tile goes on any open spot beside the town, whatever its edges
+   meet, so a lane can stop at a wall or a canal at a square. Only a dealt
+   town matches every edge. Lift takes a tile back up. Name puts a name on a square, a well,
    a crossing, a basin, a bridge, a stall or a landing: each named one is a
    place in the world, and the Table lights it when a scene is there, and
    write.py offers it when a story asks where. Save gives the map as a file
@@ -815,16 +817,21 @@ function openWorld(world) {
 }
 const tileOf = (x, y, id, r) => ({ x, y, id, rot: r, set: M ? M.set : "fair", stalls: stallsOf(id).map((s) => ({ ...s, good: null })) });
 
-function fitsHere(x, y, id, r) {
+/* where a tile may be laid by hand: an open spot beside the town */
+function canLay(x, y) {
   if (M.tiles.has(key(x, y))) return false;
-  let touches = false;
+  return M.tiles.size === 0 || DIRS.some(([dx, dy]) => M.tiles.has(key(x + dx, y + dy)));
+}
+/* every edge it touches matching, as the tile game lays them: what a dealt
+   town holds to, and the turn a picked tile is first offered at; never a
+   reason to refuse a tile laid by hand */
+function fitsHere(x, y, id, r) {
+  if (!canLay(x, y)) return false;
   for (let d = 0; d < 4; d++) {
     const nb = M.tiles.get(key(x + DIRS[d][0], y + DIRS[d][1]));
-    if (!nb) continue;
-    touches = true;
-    if (edgeOf(id, r, d) !== edgeOf(nb.id, nb.rot, (d + 2) % 4)) return false;
+    if (nb && edgeOf(id, r, d) !== edgeOf(nb.id, nb.rot, (d + 2) % 4)) return false;
   }
-  return touches || M.tiles.size === 0;
+  return true;
 }
 function openSpots() {
   const out = new Map();
@@ -878,7 +885,7 @@ function tapBoard(bx, by) {
 }
 function placeTile() {
   if (!spot) return frame.refuse("tap a spot beside the town first");
-  if (!fitsHere(spot[0], spot[1], pick, rot)) return frame.refuse("every edge it touches has to match: canal to canal, lane to lane, square to square, quay to quay");
+  if (!canLay(spot[0], spot[1])) return frame.refuse("that spot is taken, or isn't beside the town");
   M.tiles.set(key(...spot), tileOf(spot[0], spot[1], pick, rot));
   spot = null;
   render();
@@ -917,8 +924,7 @@ function boardSVG() {
   }
   s += labelsSVG(M.places.map((p) => [p, placeAt(M.tiles, p.at)]).filter(([, w]) => w).map(([p, w]) => ({ x: w.pt[0], y: w.pt[1], text: p.name, cls: naming && naming.at === p.at ? "here" : "" })));
   if (mode === "lay" && spot) {
-    const ok = fitsHere(spot[0], spot[1], pick, rot);
-    s += tileG(spot[0], spot[1], pick, rot, null, `opacity="0.9"`, M.set) + `<rect x="${spot[0] * 100 + 1.5}" y="${spot[1] * 100 + 1.5}" width="97" height="97" class="lf-held ${ok ? "ok" : "no"}"/>`;
+    s += tileG(spot[0], spot[1], pick, rot, null, `opacity="0.9"`, M.set) + `<rect x="${spot[0] * 100 + 1.5}" y="${spot[1] * 100 + 1.5}" width="97" height="97" class="lf-held ok"/>`;
   }
   return s;
 }

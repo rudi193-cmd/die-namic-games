@@ -1,9 +1,9 @@
 """box/maps: the towns laid with the map maker, one a world, each held to the
 tiles the pages draw (ui/tables/fair-tiles.js, read by Node as the pages read
-it): every tile one the fair has, one a spot, every edge matching the edge it
-meets, the whole town in one piece, and every named place on a tile that has
-that kind of place, no name twice. A map names its world, which is in
-box/worlds/."""
+it): every tile one the fair has, one a spot, the whole town in one piece,
+and every named place on a tile that has that kind of place, no name twice.
+Its edges need not match: that is the tile game's rule, not a map's. A map
+names its world, which is in box/worlds/."""
 
 from __future__ import annotations
 
@@ -35,10 +35,6 @@ for (const path of process.argv.slice(2)) {
     seen.add(key(x, y));
   }
   const tiles = mapTiles({ ...m, tiles: m.tiles.filter((t) => T[t[2]]) });
-  for (const t of tiles.values()) for (let d = 0; d < 4; d++) {
-    const nb = tiles.get(key(t.x + DIRS[d][0], t.y + DIRS[d][1]));
-    if (nb && T[t.id] && T[nb.id] && edgeOf(t.id, t.rot, d) !== edgeOf(nb.id, nb.rot, (d + 2) % 4)) why.push(`${t.x},${t.y}: its edge toward ${nb.x},${nb.y} doesn't match`);
-  }
   const first = tiles.keys().next().value, reach = new Set([first]), todo = [first];
   while (todo.length) { const [x, y] = todo.pop().split(",").map(Number); for (const [dx, dy] of DIRS) { const k = key(x + dx, y + dy); if (tiles.has(k) && !reach.has(k)) { reach.add(k); todo.push(k); } } }
   if (reach.size !== tiles.size) why.push(`${tiles.size - reach.size} tiles aren't joined to the rest`);
@@ -99,3 +95,10 @@ def test_a_map_that_doesnt_hold_is_named_by_what_is_wrong(tmp_path):
     why = " | ".join(checked(path)[0]["why"])
     assert "castle isn't one of the fair's tiles" in why and "two tiles on one spot" in why
     assert "aren't joined to the rest" in why and "named twice" in why and "can be named" in why
+
+
+def test_a_map_is_not_the_tile_game_and_its_edges_need_not_match(tmp_path):
+    # a lane laid across the foot of a canal: the tile game refuses it, a map keeps it
+    path = tmp_path / "odd.json"
+    path.write_text(json.dumps({"world": "lantern-fair", "seed": "", "tiles": [[0, 0, "canal", 0], [1, 0, "canal", 0], [0, 1, "lane", 1]], "places": []}))  # fmt: skip
+    assert checked(path)[0]["why"] == []
