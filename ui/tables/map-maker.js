@@ -1,9 +1,10 @@
 /* The map maker: a town laid with the fair's tiles, for a story's world.
    Deal one from seed words (the same words deal the same town), or lay it by
    hand: pick a tile, tap a spot, tap it to turn, Place. A map is not the tile
-   game: a tile goes on any open spot beside the town, whatever its edges
-   meet, so a lane can stop at a wall or a canal at a square. Only a dealt
-   town matches every edge. Lift takes a tile back up. Name puts a name on a square, a well,
+   game: a tile goes on any empty spot, beside the town or off on its own,
+   whatever its edges meet, so a lane can stop at a wall, a canal at a square,
+   and a far tower stand apart. Only a dealt town is in one piece with every
+   edge matching. Lift takes a tile back up. Name puts a name on a square, a well,
    a crossing, a basin, a bridge, a stall or a landing: each named one is a
    place in the world, and the Table lights it when a scene is there, and
    write.py offers it when a story asks where. Save gives the map as a file
@@ -22,21 +23,21 @@ function openWorld(world) {
 }
 const tileOf = (x, y, id, r) => ({ x, y, id, rot: r, set: M ? M.set : "fair", stalls: stallsOf(id).map((s) => ({ ...s, good: null })) });
 
-/* where a tile may be laid by hand: an open spot beside the town */
-function canLay(x, y) {
-  if (M.tiles.has(key(x, y))) return false;
-  return M.tiles.size === 0 || DIRS.some(([dx, dy]) => M.tiles.has(key(x + dx, y + dy)));
-}
-/* every edge it touches matching, as the tile game lays them: what a dealt
-   town holds to, and the turn a picked tile is first offered at; never a
-   reason to refuse a tile laid by hand */
+/* where a tile may be laid by hand: any empty spot */
+const canLay = (x, y) => !M.tiles.has(key(x, y));
+/* beside the town with every edge it touches matching, as the tile game lays
+   them: what a dealt town holds to, and the turn a picked tile is first
+   offered at; never a reason to refuse a tile laid by hand */
 function fitsHere(x, y, id, r) {
   if (!canLay(x, y)) return false;
+  let touches = false;
   for (let d = 0; d < 4; d++) {
     const nb = M.tiles.get(key(x + DIRS[d][0], y + DIRS[d][1]));
-    if (nb && edgeOf(id, r, d) !== edgeOf(nb.id, nb.rot, (d + 2) % 4)) return false;
+    if (!nb) continue;
+    touches = true;
+    if (edgeOf(id, r, d) !== edgeOf(nb.id, nb.rot, (d + 2) % 4)) return false;
   }
-  return true;
+  return touches || M.tiles.size === 0;
 }
 function openSpots() {
   const out = new Map();
@@ -75,7 +76,7 @@ function landmarkNear(bx, by) {
 function tapBoard(bx, by) {
   const x = Math.floor(bx / 100), y = Math.floor(by / 100);
   if (mode === "lay") {
-    if (M.tiles.has(key(x, y)) || !openSpots().some(([a, b]) => a === x && b === y)) return;
+    if (!canLay(x, y)) return;
     spot = [x, y];
     if (!fitsHere(x, y, pick, rot)) for (let r = 1; r < 4; r++) if (fitsHere(x, y, pick, (rot + r) % 4)) { rot = (rot + r) % 4; break; }
   } else if (mode === "lift") {
@@ -89,8 +90,8 @@ function tapBoard(bx, by) {
   render();
 }
 function placeTile() {
-  if (!spot) return frame.refuse("tap a spot beside the town first");
-  if (!canLay(spot[0], spot[1])) return frame.refuse("that spot is taken, or isn't beside the town");
+  if (!spot) return frame.refuse("tap an empty spot first");
+  if (!canLay(spot[0], spot[1])) return frame.refuse("that spot is taken");
   M.tiles.set(key(...spot), tileOf(spot[0], spot[1], pick, rot));
   spot = null;
   render();

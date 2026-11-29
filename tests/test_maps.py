@@ -1,8 +1,8 @@
 """box/maps: the towns laid with the map maker, one a world, each held to the
 tiles the pages draw (ui/tables/fair-tiles.js, read by Node as the pages read
-it): every tile one the fair has, one a spot, the whole town in one piece,
-and every named place on a tile that has that kind of place, no name twice.
-Its edges need not match: that is the tile game's rule, not a map's. A map
+it): every tile one the fair has, one a spot, and every named place on a tile
+that has that kind of place, no name twice. Its edges need not match and it
+need not be in one piece: those are the tile game's rules, not a map's. A map
 names its world, which is in box/worlds/."""
 
 from __future__ import annotations
@@ -35,9 +35,6 @@ for (const path of process.argv.slice(2)) {
     seen.add(key(x, y));
   }
   const tiles = mapTiles({ ...m, tiles: m.tiles.filter((t) => T[t[2]]) });
-  const first = tiles.keys().next().value, reach = new Set([first]), todo = [first];
-  while (todo.length) { const [x, y] = todo.pop().split(",").map(Number); for (const [dx, dy] of DIRS) { const k = key(x + dx, y + dy); if (tiles.has(k) && !reach.has(k)) { reach.add(k); todo.push(k); } } }
-  if (reach.size !== tiles.size) why.push(`${tiles.size - reach.size} tiles aren't joined to the rest`);
   const names = new Set();
   for (const p of m.places) {
     if (!placeAt(tiles, p.at)) why.push(`${p.name}: nothing at ${p.at} can be named`);
@@ -94,11 +91,11 @@ def test_a_map_that_doesnt_hold_is_named_by_what_is_wrong(tmp_path):
     path.write_text(json.dumps(bad))
     why = " | ".join(checked(path)[0]["why"])
     assert "castle isn't one of the fair's tiles" in why and "two tiles on one spot" in why
-    assert "aren't joined to the rest" in why and "named twice" in why and "can be named" in why
+    assert "aren't joined" not in why and "named twice" in why and "can be named" in why
 
 
-def test_a_map_is_not_the_tile_game_and_its_edges_need_not_match(tmp_path):
-    # a lane laid across the foot of a canal: the tile game refuses it, a map keeps it
+def test_a_map_is_not_the_tile_game_its_edges_need_not_match_nor_its_tiles_touch(tmp_path):
+    # a lane laid across the foot of a canal, and a well off on its own: the tile game refuses both, a map keeps them
     path = tmp_path / "odd.json"
-    path.write_text(json.dumps({"world": "lantern-fair", "seed": "", "tiles": [[0, 0, "canal", 0], [1, 0, "canal", 0], [0, 1, "lane", 1]], "places": []}))  # fmt: skip
+    path.write_text(json.dumps({"world": "lantern-fair", "seed": "", "tiles": [[0, 0, "canal", 0], [1, 0, "canal", 0], [0, 1, "lane", 1], [7, -4, "well", 0]], "places": []}))  # fmt: skip
     assert checked(path)[0]["why"] == []
