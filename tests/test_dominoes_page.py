@@ -91,6 +91,15 @@ def test_a_tile_played_on_a_double_that_isnt_the_spinner_lies_in_line_with_it():
     assert (after["x"], after["y"]) == (double["x"] + 48, double["y"])
 
 
+def test_a_double_never_turns_the_corner_itself():
+    # the fifth tile down, a double where the leg ran long: it lay along the
+    # side of the 2|3 before it, and the next tile came off its other side
+    line = node(json.dumps([[[6, 6], "lead"], [[6, 4], "right"], [[4, 2], "right"], [[2, 3], "right"], [[3, 3], "right"], [[3, 1], "right"]]))  # fmt: skip
+    before, double, after = line[3], line[4], line[5]
+    assert double["tile"] == [3, 3] and double["upright"]
+    assert before["y"] == double["y"] == after["y"]
+
+
 def test_over_whole_hands_only_the_spinner_has_tiles_off_its_sides():
     """300 hands played out at random to the last tile that fits. A tile turns
     at a plain double only when the table is too full to do anything else: not
