@@ -547,7 +547,9 @@ function stallSVG(x, y, st) {
 /* Each world lays the same tiles in its own look, and calls their places by its
    own names: the fair's lanes, canals and squares are the cellar's corridors,
    brass pipes and workshop rooms, and the ironworks' rails, molten channels and
-   plated yards. A map names its set ("set"); the fair's is the one with none. */
+   plated yards. Parchment belongs to no world: a map drawn in brown ink on
+   paper, its roads, rivers and courtyards for any story's map. A map names its
+   set ("set"); the fair's is the one with none. */
 const SETS = {
   fair: { name: "the Lantern Fair", kinds: { L: "lane", C: "canal", P: "square" },
     places: { square: "square", well: "well", crossing: "crossing", basin: "basin", stall: "stall", bridge: "bridge", landing: "landing" } },
@@ -555,17 +557,29 @@ const SETS = {
     places: { square: "room", well: "gear pit", crossing: "turntable", basin: "boiler", stall: "workbench", bridge: "catwalk", landing: "hatch" } },
   ironworks: { name: "the Ironworks", kinds: { L: "rail", C: "channel", P: "yard" },
     places: { square: "yard", well: "crane", crossing: "switch", basin: "furnace", stall: "shed", bridge: "gantry", landing: "loading dock" } },
+  parchment: { name: "parchment", kinds: { L: "road", C: "river", P: "courtyard" },
+    places: { square: "courtyard", well: "well", crossing: "crossroads", basin: "pool", stall: "hut", bridge: "bridge", landing: "jetty" } },
 };
+const INK = "#4a3423", PAPER = "#ead9ad";
 const SET_OF_WORLD = { "lantern-fair": "fair", "clockwork-cellar": "cellar", "ironworks-last-pour": "ironworks" };
 const skinOf = (set) => SETS[set] || SETS.fair;
 
 function groundSVG(set) {
+  if (set === "parchment") return `<rect width="100" height="100" fill="${PAPER}"/><path d="M14 22 l5 -3 M71 14 l6 2 M88 58 l-5 3 M24 81 l6 1 M52 38 l4 -2 M9 55 l4 3 M63 86 l5 -2" stroke="#cdb98a" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
   if (set === "cellar") return `<rect width="100" height="100" fill="#2b2420"/><path d="M0 22 L30 18 L55 26 L100 20 M0 61 L22 66 L60 58 L100 64 M18 0 L22 18 M70 26 L66 58 M40 66 L44 100 M86 64 L82 100" stroke="#3a312b" stroke-width="1.5" fill="none"/>`;
   if (set === "ironworks") return `<rect width="100" height="100" fill="#1f1c1b"/><g fill="#34302d">${[[12, 14], [37, 8], [71, 19], [88, 47], [9, 58], [27, 83], [58, 76], [84, 90], [46, 41]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join("")}</g>`;
   return `<rect width="100" height="100" fill="${COL.quay}"/><path d="M0 33 H100 M0 66 H100 M33 0 V100 M66 0 V100" stroke="${COL.quay2}" stroke-width="1"/>`;
 }
 function channelSVG(g, set) {
   const d = segPath(g), pool = g.end === "basin" ? 24 : g.e.length === 3 ? 17 : 0;
+  if (set === "parchment") {
+    /* a river: pale water between two inked banks, a few ripples down the middle */
+    let s = `<path d="${d}" stroke="${INK}" stroke-width="32" fill="none"/>`;
+    if (pool) s += `<circle cx="50" cy="50" r="${pool + 2}" fill="${INK}"/>`;
+    s += `<path d="${d}" stroke="#8fc1cc" stroke-width="27" fill="none"/>`;
+    if (pool) s += `<circle cx="50" cy="50" r="${pool - 0.5}" fill="#8fc1cc"/>`;
+    return s + `<path d="${d}" stroke="#5f97a5" stroke-width="1.6" stroke-dasharray="7 11" stroke-linecap="round" fill="none"/>`;
+  }
   if (set === "cellar") {
     let s = `<path d="${d}" stroke="#4a2d16" stroke-width="22" fill="none"/><path d="${d}" stroke="#c07a3a" stroke-width="16" fill="none"/><path d="${d}" stroke="#7a4a22" stroke-width="22" stroke-dasharray="3 21" fill="none"/><path d="${d}" stroke="#f2b77e" stroke-width="3" fill="none" opacity="0.8"/>`;
     if (g.e.length === 3) s += `<circle cx="50" cy="50" r="15" fill="#c07a3a" stroke="#4a2d16" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="#4a2d16"/>`;
@@ -584,6 +598,8 @@ function channelSVG(g, set) {
 function wayPath(g) { return g.end === "landing" ? `M50 100 L50 67` : segPath(g); }
 function waySVG(g, set) {
   const d = wayPath(g);
+  if (set === "parchment") return `<path d="${d}" stroke="${INK}" stroke-width="19" fill="none"/><path d="${d}" stroke="#e6cc92" stroke-width="15" fill="none"/><path d="${d}" stroke="${INK}" stroke-width="1.2" stroke-dasharray="5 6" fill="none" opacity="0.55"/>`
+    + (g.end === "landing" ? `<path d="M42 68 H58 M42 73 H58 M42 78 H58 M42 66 V82 M58 66 V82" stroke="${INK}" stroke-width="1.6" fill="none"/>` : "");
   if (set === "cellar") return `<path d="${d}" stroke="#5c5046" stroke-width="24" fill="none"/><path d="${d}" stroke="#a89a86" stroke-width="18" fill="none"/><path d="${d}" stroke="#8c7f6d" stroke-width="18" stroke-dasharray="1.5 9" fill="none"/>`
     + (g.end === "landing" ? `<path d="M43 70 H57 M43 76 H57 M43 82 H57 M43 68 V86 M57 68 V86" stroke="#3a312b" stroke-width="2"/>` : "");
   if (set === "ironworks") return `<path d="${d}" stroke="#5b4632" stroke-width="24" stroke-dasharray="4 7" fill="none"/><path d="${d}" stroke="#b9c1c8" stroke-width="15" fill="none"/><path d="${d}" stroke="#2c2622" stroke-width="10" fill="none"/>`
@@ -591,13 +607,18 @@ function waySVG(g, set) {
   return `<path d="${d}" stroke="${COL.lane2}" stroke-width="22" fill="none"/><path d="${d}" stroke="${COL.lane}" stroke-width="16" fill="none"/>`
     + (g.end === "landing" ? `<path d="M42 70 H58 M42 75 H58 M42 80 H58" stroke="${COL.lane2}" stroke-width="1.5"/>` : "");
 }
-const PAVES = { fair: [COL.pave, COL.pave2], cellar: ["#6e4b2c", "#56391f"], ironworks: ["#4b5560", "#66727e"] };
+const PAVES = { fair: [COL.pave, COL.pave2], cellar: ["#6e4b2c", "#56391f"], ironworks: ["#4b5560", "#66727e"], parchment: ["#d9c391", INK] };
 function bridgeSVG(set) {
+  if (set === "parchment") return `<path d="M30 39 H70 M30 61 H70" stroke="${INK}" stroke-width="2.6"/><path d="M36 39 V61 M43 39 V61 M50 39 V61 M57 39 V61 M64 39 V61" stroke="${INK}" stroke-width="1.1" opacity="0.75"/>`;
   if (set === "cellar") return `<path d="M30 38 H70 M30 62 H70" stroke="#9aa3ad" stroke-width="3"/><path d="M34 38 V62 M42 38 V62 M50 38 V62 M58 38 V62 M66 38 V62" stroke="#9aa3ad" stroke-width="1.2" opacity="0.8"/>`;
   if (set === "ironworks") return `<path d="M28 36 H72 M28 64 H72" stroke="#8d96a0" stroke-width="5"/><path d="M30 36 L44 64 L58 36 L72 64" stroke="#8d96a0" stroke-width="2" fill="none"/>`;
   return `<path d="M31 39 H69 M31 61 H69" stroke="#6b4e2e" stroke-width="3"/><path d="M33 39 V61 M67 39 V61" stroke="#6b4e2e" stroke-width="1.5" opacity="0.7"/>`;
 }
 function centreSVG(end, set) {
+  if (set === "parchment") {
+    if (end === "well") return `<circle cx="50" cy="50" r="12" fill="#f7edd0" stroke="${INK}" stroke-width="2.4"/><circle cx="50" cy="50" r="6" fill="#8fc1cc" stroke="${INK}" stroke-width="1.4"/>`;
+    return `<circle cx="50" cy="50" r="14" fill="#f7edd0" stroke="${INK}" stroke-width="2.4"/><path d="M50 40 V60 M40 50 H60" stroke="${INK}" stroke-width="2"/>`;
+  }
   if (set === "cellar") {
     const gear = (r, c) => `<circle cx="50" cy="50" r="${r + 3}" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="4 4"/><circle cx="50" cy="50" r="${r}" fill="${c}"/><circle cx="50" cy="50" r="${r / 2.6}" fill="#2b2420"/>`;
     return end === "well" ? gear(10, "#8c7a5a") : gear(14, "#c9a24a");
@@ -610,6 +631,8 @@ function centreSVG(end, set) {
   return `<circle cx="50" cy="50" r="15" fill="#8c8698"/><circle cx="50" cy="50" r="10" fill="${COL.water}"/><circle cx="50" cy="50" r="3" fill="${COL.water2}"/>`;
 }
 function standSVG(x, y, st, set) {
+  /* a hut in ink: its window light when someone is in, hatched dark when not */
+  if (set === "parchment") return `<path d="M${x + 2} ${y + 20} V${y + 6} L${x + 13} ${y - 4} L${x + 24} ${y + 6} V${y + 20} Z" fill="#f7edd0" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="${x + 9.5}" y="${y + 8}" width="7" height="7" fill="${st.lit ? "#f0b94a" : INK}" stroke="${INK}" stroke-width="1.2"/>`;
   if (set === "cellar") return `${st.lit ? `<circle cx="${x + 13}" cy="${y + 4}" r="22" fill="url(#glow)"/>` : ""}<rect x="${x}" y="${y + 4}" width="26" height="10" fill="#6e4b2c" stroke="#3a2614"/><path d="M${x + 3} ${y + 14} v6 M${x + 23} ${y + 14} v6" stroke="#3a2614" stroke-width="2.5"/><path d="M${x + 18} ${y + 4} v-8 h5" stroke="#9aa3ad" stroke-width="2" fill="none"/><circle cx="${x + 23}" cy="${y - 3}" r="3.4" fill="${st.lit ? "#fff2b0" : "#1f1c26"}"/>`;
   if (set === "ironworks") return `${st.lit ? `<circle cx="${x + 13}" cy="${y + 8}" r="22" fill="url(#glow)"/>` : ""}<path d="M${x} ${y + 20} V${y + 4} L${x + 13} ${y - 4} L${x + 26} ${y + 4} V${y + 20} Z" fill="#59626c" stroke="#2c2622" stroke-width="1.5"/><rect x="${x + 9}" y="${y + 7}" width="8" height="7" fill="${st.lit ? "#ffd27a" : "#1f1c1b"}"/>`;
   return stallSVG(x, y, st);
@@ -758,6 +781,7 @@ function landmarks(id, set = "fair") {
    look gives the ground its colours, and the line work its ink and its fill. */
 const GROUNDS = ["floor", "wall", "water", "grass", "sand", "forest", "rock"];
 const MAP_LOOK = {
+  parchment: { ink: INK, fill: "#f7edd0", floor: "#efe2bd", wall: "#6b5740", water: "#8fc1cc", grass: "#bccb8c", sand: "#e6cc92", forest: "#93b47a", rock: "#cbb99c" },
   fair: { ink: "#ffe7a8", fill: "#3a3654", floor: "#6e5a86", wall: "#25223a", water: "#1d6f8a", grass: "#3f6e5c", sand: "#a98a5f", forest: "#2c5547", rock: "#585070" },
   cellar: { ink: "#f3dcaa", fill: "#4a2f18", floor: "#6e4b2c", wall: "#24170e", water: "#2f7276", grass: "#5f6e36", sand: "#a57a43", forest: "#45572d", rock: "#5c4838" },
   ironworks: { ink: "#ffb571", fill: "#2a323a", floor: "#4b5560", wall: "#1b2126", water: "#2a617d", grass: "#4e645a", sand: "#877c68", forest: "#3a5148", rock: "#66727e" },

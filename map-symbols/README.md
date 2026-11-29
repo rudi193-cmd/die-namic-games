@@ -47,7 +47,8 @@ folder the set names, each written under its own name in the set's folder.
 
 Both sets are black line work on clear ground, and stay that way on disk.
 The pages colour them: each of the map maker's looks (the Lantern Fair, the
-Clockwork Cellar, the Ironworks) has an ink and a fill, and a symbol's black
+Clockwork Cellar, the Ironworks, and parchment, brown ink on paper for any
+story's map) has an ink and a fill, and a symbol's black
 is drawn in the ink and its white in the fill. Gosbell's symbols have white
 inside them, so they take both; Kenney's are outline only, so the ground
 shows through them. The colours are `MAP_LOOK` in

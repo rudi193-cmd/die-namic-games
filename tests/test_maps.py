@@ -67,7 +67,7 @@ def checked(*paths: Path) -> list[dict]:
 
 
 WORLDS = {w["id"]: w for w in (json.loads(p.read_text()) for p in (ROOT / "box" / "worlds").glob("*.json"))}
-SETS = ("fair", "cellar", "ironworks")
+SETS = ("fair", "cellar", "ironworks", "parchment")
 
 
 def test_there_is_a_map_and_each_names_a_world_in_the_box():

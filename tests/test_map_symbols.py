@@ -202,5 +202,5 @@ def test_a_symbol_is_drawn_in_the_looks_ink_or_as_a_ring_when_its_art_isnt_here(
         d["water"] == '<rect x="100" y="200" width="100" height="100" fill="#2a617d"/>'
     )
     assert d["names"] == ["altar", "stair spiral circle down", "stairs", "tree pines"]
-    assert d["looks"] == ["fair", "cellar", "ironworks"] and d["every"]
+    assert d["looks"] == ["parchment", "fair", "cellar", "ironworks"] and d["every"]
     assert all(f'<filter id="ink-{k}"' in d["defs"] for k in d["looks"])
