@@ -676,7 +676,9 @@ function tileSVG(cx, cy, a, b, vertical, cls = "") {
    out from where it starts and turns clockwise when a leg runs long, so each
    keeps its own quarter of the table and the picture stays near its size; a
    tile that would land on one already down turns the other way instead. A
-   tile turning a corner goes against the side of the one before it. */
+   tile turning a corner goes against the side of the one before it, and never
+   against a double: only the spinner has tiles off its sides, so the tile
+   after a double runs straight on and the arm turns one tile later. */
 const LEGS = [6.5 * S, 9 * S, Infinity];
 const cw = ([dx, dy]) => [-dy, dx], ccw = ([dx, dy]) => [dy, -dx];
 const rectOf = (x, y, v) => { const w = v ? S : 2 * S, h = v ? 2 * S : S; return [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; };
@@ -717,17 +719,25 @@ function boardTiles(L) {
     const st = state[arm], [inner, outer] = L.arms[arm][st.i];
     const dbl = inner === outer, len = dbl ? S : 2 * S;
     const tries = [];
-    const long = st.prev && st.used + len > LEGS[st.leg];
+    const long = st.prev && !st.prev.dbl && st.used + len > LEGS[st.leg];
+    const turns = st.prev ? [{ c: corner(st, cw(st.d)), d: cw(st.d), turned: true }, { c: corner(st, ccw(st.d)), d: ccw(st.d), turned: true }] : [];
     if (!long) tries.push({ c: st.c, d: st.d, turned: false });
-    if (st.prev) tries.push({ c: corner(st, cw(st.d)), d: cw(st.d), turned: true }, { c: corner(st, ccw(st.d)), d: ccw(st.d), turned: true });
+    if (st.prev && !st.prev.dbl) tries.push(...turns);
     if (long) tries.push({ c: st.c, d: st.d, turned: false });
-    let pick = null;
-    for (const tr of tries) {
+    const free = (tr, ahead) => {
       const { x, y } = at({ c: tr.c }, tr.d, len), flat = tr.d[1] === 0;
-      const r = rectOf(x, y, flat ? dbl : !dbl);
-      const clear = Object.entries(kept).every(([side, q]) => side === arm || !meets(q, r));
-      if (clear && !rects.some((q) => meets(q, r))) { pick = { ...tr, x, y, flat }; break; }
-    }
+      const on = at({ c: [tr.c[0] + tr.d[0] * (len + GAP), tr.c[1] + tr.d[1] * (len + GAP)] }, tr.d, 2 * S);
+      const both = ahead ? [rectOf(x, y, flat ? dbl : !dbl), rectOf(on.x, on.y, !flat)] : [rectOf(x, y, flat ? dbl : !dbl)];
+      const clear = Object.entries(kept).every(([side, q]) => side === arm || !both.some((b) => meets(q, b)));
+      return clear && !rects.some((q) => both.some((b) => meets(q, b))) ? { ...tr, x, y, flat } : null;
+    };
+    /* a double goes where the tile after it has room to run straight on; only
+       when the table is too full for that does a double go where it alone
+       fits, or a tile turn at a double sooner than land on a tile */
+    let pick = null;
+    for (const tr of tries) if ((pick = free(tr, dbl))) break;
+    if (!pick && dbl) for (const tr of tries) if ((pick = free(tr, false))) break;
+    if (!pick && st.prev && st.prev.dbl) for (const tr of turns) if ((pick = free(tr, false))) break;
     if (!pick) { const tr = tries[0]; const { x, y } = at({ c: tr.c }, tr.d, len); pick = { ...tr, x, y, flat: tr.d[1] === 0 }; }
     if (pick.turned) { st.leg = Math.min(st.leg + 1, LEGS.length - 1); st.used = 0; }
     st.d = pick.d;
