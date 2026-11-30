@@ -100,7 +100,7 @@ SKETCHES = {
     "map-maker": {
         "page": {"name": "Map Maker", "lid": "#3b2f5c", "ink": "#fff3c4", "uses": ["fair-tiles"]},
         "title": "map maker",
-        "summary": "Lay a story's town with the fair's tiles, dealt from seed words or by hand, and name its squares, wells and bridges as the world's places.",
+        "summary": "Lay a story's map: the fair's tiles dealt from seed words or set by hand, ground painted a square at a time, doors, chests, castles and pines set down from fetched symbols, and its places named as the world's.",
         "came": "Made for Die-Namic on 2026-11-26 from Lantern Fair's tiles: a map kept in box/maps/ beside its world, lit at the Table and offered by write.py.",
     },
 }
@@ -126,6 +126,19 @@ def decks() -> list[dict]:
         out.append({k: d[k] for k in ("id", "name", "kind", "credit", "license", "ext", "backs", "cards")})
     # in the order fetch_decks.py lists them, the first offered first
     order = re.findall(r'^    "([a-z0-9-]+)": \{$', (GAME / "decks" / "fetch_decks.py").read_text(), re.M)
+    return sorted(out, key=lambda d: order.index(d["id"]) if d["id"] in order else len(order))
+
+
+def symbol_sets() -> list[dict]:
+    """The map symbols fetched into ui/map-symbols/ (map-symbols/fetch_symbols.py),
+    as the map maker offers them and the Table draws them: what each set is,
+    whose it is, and its symbols by name. None fetched, none offered."""
+    out = []
+    for p in sorted((HERE / "map-symbols").glob("*/set.json")):
+        d = json.loads(p.read_text())
+        out.append({k: d[k] for k in ("id", "name", "credit", "license", "symbols")})
+    # in the order fetch_symbols.py lists them, the first offered first
+    order = re.findall(r'^    "([a-z0-9-]+)": \{$', (GAME / "map-symbols" / "fetch_symbols.py").read_text(), re.M)
     return sorted(out, key=lambda d: order.index(d["id"]) if d["id"] in order else len(order))
 
 
@@ -196,7 +209,7 @@ def main() -> None:
     for gid, lid in PAGES.items():
         table_page(by_id[gid], lid, [by_id[a] for a in lid.get("also", [])])
     sketches = [sketch(gid, s) for gid, s in SKETCHES.items()]
-    drawn = {"maps": maps(), "worlds": [{"id": w["id"], "title": w["title"], "places": [p["name"] for p in w["places"]]} for w in worlds]}
+    drawn = {"maps": maps(), "symbolSets": symbol_sets(), "worlds": [{"id": w["id"], "title": w["title"], "places": [p["name"] for p in w["places"]]} for w in worlds]}
     for g in sketches:
         table_page(g, SKETCHES[g["id"]]["page"], [], drawn)
     # each game on the shelf that has a page, and the page that plays it
@@ -204,7 +217,7 @@ def main() -> None:
     pages |= {gid: gid for gid in SKETCHES}
     data = {"games": games, "sketches": sketches, "worlds": [w["title"] for w in worlds], "pages": pages}
     lay("index.src.html", "index.html", data)
-    table_page(TABLE, {"name": "The Table", "lid": "#c8442f", "ink": "#fff3e2", "uses": ["fair-tiles"]}, [], {**held, "maps": drawn["maps"]}, "table.html")
+    table_page(TABLE, {"name": "The Table", "lid": "#c8442f", "ink": "#fff3e2", "uses": ["fair-tiles"]}, [], {**held, "maps": drawn["maps"], "symbolSets": drawn["symbolSets"]}, "table.html")
     print(f"index.html: {len(games)} games; table.html: {len(worlds)} worlds; "
           f"pages: {', '.join(f'{g}.html' for g in [*PAGES, *SKETCHES])}")
 

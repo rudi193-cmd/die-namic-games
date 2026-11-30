@@ -1,5 +1,7 @@
 # Card art: fetched by decks/fetch_decks.py, never committed
 ui/decks/
+# Map symbols: fetched by map-symbols/fetch_symbols.py, never committed
+ui/map-symbols/
 __pycache__/
 *.pyc
 .pytest_cache/

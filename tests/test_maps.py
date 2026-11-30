@@ -1,9 +1,12 @@
 """box/maps: the towns laid with the map maker, one a world, each held to the
 tiles the pages draw (ui/tables/fair-tiles.js, read by Node as the pages read
-it): every tile one the fair has, one a spot, every edge matching the edge it
-meets, the whole town in one piece, and every named place on a tile that has
-that kind of place, no name twice. A map names its world, which is in
-box/worlds/."""
+it): every tile one the fair has, one a spot, and every named place on a tile
+that has that kind of place, no name twice. Its edges need not match and it
+need not be in one piece: those are the tile game's rules, not a map's. Its
+ground is of the kinds the pages colour, and its symbols are one a square,
+turned 0 to 3, each from a set map-symbols/fetch_symbols.py fetches; the art
+itself is never here, so a symbol is held to its name only. A symbol can be
+a named place. A map names its world, which is in box/worlds/."""
 
 from __future__ import annotations
 
@@ -22,8 +25,8 @@ CHECK = r"""
 const fs = require("fs"), vm = require("vm");
 const ctx = { document: { createElement: () => ({}), head: { append() {} } }, esc: (s) => s, window: {} };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(process.argv[1], "utf8") + "\nthis.api = { T, edgeOf, key, DIRS, landmarks, mapTiles, placeAt };", ctx);
-const { T, edgeOf, key, DIRS, mapTiles, placeAt } = ctx.api;
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8") + "\nthis.api = { T, key, mapTiles, mapSymbols, placeAt, GROUNDS };", ctx);
+const { T, key, mapTiles, mapSymbols, placeAt, GROUNDS } = ctx.api;
 const out = [];
 for (const path of process.argv.slice(2)) {
   const m = JSON.parse(fs.readFileSync(path, "utf8")), why = [];
@@ -35,16 +38,17 @@ for (const path of process.argv.slice(2)) {
     seen.add(key(x, y));
   }
   const tiles = mapTiles({ ...m, tiles: m.tiles.filter((t) => T[t[2]]) });
-  for (const t of tiles.values()) for (let d = 0; d < 4; d++) {
-    const nb = tiles.get(key(t.x + DIRS[d][0], t.y + DIRS[d][1]));
-    if (nb && T[t.id] && T[nb.id] && edgeOf(t.id, t.rot, d) !== edgeOf(nb.id, nb.rot, (d + 2) % 4)) why.push(`${t.x},${t.y}: its edge toward ${nb.x},${nb.y} doesn't match`);
+  for (const [x, y, kind] of m.ground || []) if (!GROUNDS.includes(kind)) why.push(`${x},${y}: ${kind} isn't a kind of ground`);
+  const marked = new Set();
+  for (const [x, y, set, name, rot] of m.symbols || []) {
+    if (!/^[a-z0-9-]+$/.test(set) || !/^[A-Za-z0-9_]+$/.test(name)) why.push(`${x},${y}: ${set}/${name} isn't a symbol's name`);
+    if (![0, 1, 2, 3].includes(rot)) why.push(`${x},${y}: its symbol's turn is 0 to 3`);
+    if (marked.has(key(x, y))) why.push(`${x},${y}: two symbols on one square`);
+    marked.add(key(x, y));
   }
-  const first = tiles.keys().next().value, reach = new Set([first]), todo = [first];
-  while (todo.length) { const [x, y] = todo.pop().split(",").map(Number); for (const [dx, dy] of DIRS) { const k = key(x + dx, y + dy); if (tiles.has(k) && !reach.has(k)) { reach.add(k); todo.push(k); } } }
-  if (reach.size !== tiles.size) why.push(`${tiles.size - reach.size} tiles aren't joined to the rest`);
   const names = new Set();
   for (const p of m.places) {
-    if (!placeAt(tiles, p.at)) why.push(`${p.name}: nothing at ${p.at} can be named`);
+    if (!placeAt(tiles, p.at, mapSymbols(m))) why.push(`${p.name}: nothing at ${p.at} can be named`);
     if (names.has(p.name.toLowerCase())) why.push(`${p.name}: named twice`);
     names.add(p.name.toLowerCase());
   }
@@ -63,7 +67,7 @@ def checked(*paths: Path) -> list[dict]:
 
 
 WORLDS = {w["id"]: w for w in (json.loads(p.read_text()) for p in (ROOT / "box" / "worlds").glob("*.json"))}
-SETS = ("fair", "cellar", "ironworks")
+SETS = ("fair", "cellar", "ironworks", "parchment")
 
 
 def test_there_is_a_map_and_each_names_a_world_in_the_box():
@@ -98,4 +102,39 @@ def test_a_map_that_doesnt_hold_is_named_by_what_is_wrong(tmp_path):
     path.write_text(json.dumps(bad))
     why = " | ".join(checked(path)[0]["why"])
     assert "castle isn't one of the fair's tiles" in why and "two tiles on one spot" in why
-    assert "aren't joined to the rest" in why and "named twice" in why and "can be named" in why
+    assert "aren't joined" not in why and "named twice" in why and "can be named" in why
+
+
+def test_a_map_is_not_the_tile_game_its_edges_need_not_match_nor_its_tiles_touch(tmp_path):
+    # a lane laid across the foot of a canal, and a well off on its own: the tile game refuses both, a map keeps them
+    path = tmp_path / "odd.json"
+    path.write_text(json.dumps({"world": "lantern-fair", "seed": "", "tiles": [[0, 0, "canal", 0], [1, 0, "canal", 0], [0, 1, "lane", 1], [7, -4, "well", 0]], "places": []}))  # fmt: skip
+    assert checked(path)[0]["why"] == []
+
+
+def test_a_map_holds_ground_and_symbols_and_a_symbol_can_be_a_named_place(tmp_path):
+    good = {"world": "lantern-fair", "seed": "", "tiles": [[0, 0, "start", 0]],
+            "ground": [[3, 0, "floor"], [4, 0, "water"]],
+            "symbols": [[3, 0, "gosbell-dungeon", "Chest1x1", 0], [9, 9, "kenney-cartography", "castle", 3]],
+            "places": [{"name": "The strongroom", "at": "3,0:s"}]}  # fmt: skip
+    path = tmp_path / "room.json"
+    path.write_text(json.dumps(good))
+    assert checked(path)[0]["why"] == []
+    bad = {**good, "ground": [[3, 0, "lava"]],
+           "symbols": [*good["symbols"], [3, 0, "gosbell-dungeon", "Bed1x1", 4], [5, 5, "../decks", "x/y", 0]],
+           "places": [{"name": "Nowhere", "at": "7,7:s"}]}  # fmt: skip
+    path.write_text(json.dumps(bad))
+    why = " | ".join(checked(path)[0]["why"])
+    assert "lava isn't a kind of ground" in why and "its symbol's turn is 0 to 3" in why and "two symbols on one square" in why
+    assert "isn't a symbol's name" in why and "Nowhere: nothing at 7,7:s can be named" in why
+
+
+def test_a_symbol_on_a_box_map_is_from_a_set_the_fetch_script_fetches():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("fetch_symbols", ROOT / "map-symbols" / "fetch_symbols.py")
+    fetch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fetch)
+    for p in MAPS:
+        for x, y, kind, *_ in json.loads(p.read_text()).get("symbols", []):
+            assert kind in fetch.SETS, f"{p.name}: {x},{y} is from {kind}, which fetch_symbols.py doesn't fetch"

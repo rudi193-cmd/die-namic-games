@@ -123,6 +123,10 @@ catalog entries are archived and point here.
   They play in the browser and keep nothing on the record.
 - **[decks/](decks/)**: the card art, fetched by `decks/fetch_decks.py`,
   never committed: public domain or CC0 only.
+- **[map-symbols/](map-symbols/)**: the map maker's symbols (doors, chests,
+  castles, pines), fetched by `map-symbols/fetch_symbols.py`, never
+  committed: CC0 only, each archive held to its SHA-256, and coloured by the
+  map's look.
 
 The pieces willow keeps as add-ons (game-master, play-checkers, play-dice,
 play-odds and the rest) stay there, and Die-Namic pins them.
