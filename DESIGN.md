@@ -19,6 +19,19 @@ decided until he says so. Each line is marked:
   Puzzles are off the front.
 - [said] The front page's picture is the owner's to make, from
   `design/front-picture-brief.md`.
+- [said] The picture is chosen: `ui/room/shelves.jpg`, "a good enough
+  picture", made with Gemini.
+- [built] The front page is that picture with the name and the four doors on
+  its shadowed wall. Below it the page is the tabletop, each door's boxes
+  laid on it, the rest "at the back of the cupboard". The page's wall, table
+  and lamp colours are taken from the picture.
+- [built] The notebook sits on the table's edge and opens: who is at the
+  table, and who keeps score tonight. Kept in the browser. The play pages do
+  not read it yet, and the open notebook says so.
+- [read] Still an agent's choices on the front page, to be corrected: the
+  line "What's coming off the shelf tonight?", the four typefaces (unchanged
+  from before), each door's one-line description, and the "still to be made"
+  lines naming 10,000, Canasta and a five-dice game.
 
 ## Identity
 
