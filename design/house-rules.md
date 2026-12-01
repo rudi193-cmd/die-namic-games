@@ -32,10 +32,24 @@ built to these, not to a rulebook's defaults.
 - [said, 2026-12-01] Both: two players, and four in partnerships.
 - [open] Open hands first, or wait for hidden ones.
 
+## How the table keeps score
+
+- [said, 2026-12-01] "No one is going to hand input every roll playing
+  10000." The notebook takes one line a turn: the points kept, 0 for
+  nothing.
+- [said, 2026-12-01] Saying every throw is "still useful, but maybe in a
+  different area ... for educational purposes or some other use". It stays,
+  as its own kind of game.
+
 ## The five-dice game
 
 - [open] Its name. Built under the folk game's own name, Yacht, until he
   says otherwise.
+- [open] Which card the family plays. It was built to the folk game's card,
+  where a full house is the sum of the dice and both straights are five in
+  a row for 30. The card in a Yahtzee box is not that one (a full house is
+  25, a small straight is four in a row), and "Yahtzee" is what he said
+  the family plays. Not asked before it was built.
 
 ## Order
 
