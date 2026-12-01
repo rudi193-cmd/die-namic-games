@@ -71,6 +71,10 @@ decided until he says so. Each line is marked:
   sit my family down in front of. There's no soul to it yet."
 - [built] A lit room at night. Fixed dark, with a reason in the source: "a
   lit cupboard in any room."
+- [said] What the family plays: "a lot of Carcassone, Dominos, DnD, and when
+  my folks are here, 10,000 and Canasta."
+- [read] Three generations, then, and every one of the five is a long game
+  round a table with a running score somebody keeps.
 - [open] Who is at the table. The README says "family night"; the Table page
   serves a game master with a binder. Those are different pages.
 
