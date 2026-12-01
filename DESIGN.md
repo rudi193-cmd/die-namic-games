@@ -67,6 +67,8 @@ decided until he says so. Each line is marked:
 
 ## Mood
 
+- [said] Of the pages as they stand: "it still doesn't feel like a place I'd
+  sit my family down in front of. There's no soul to it yet."
 - [built] A lit room at night. Fixed dark, with a reason in the source: "a
   lit cupboard in any room."
 - [open] Who is at the table. The README says "family night"; the Table page
