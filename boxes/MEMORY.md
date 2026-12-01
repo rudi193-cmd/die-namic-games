@@ -18,6 +18,7 @@ as you want, write them down here").
 | [pot/](pot/) | anything: an empty box you throw chunks into with `pour.sh`, swirled with `swirl.sh` and its general stack; chunks are yours, not pinned | whatever you pour, kept in a folder outside the repo (`POT`) | `bash boxes/pot/pour.sh POT NAME SOURCE`, then `bash boxes/pot/swirl.sh POT` (`--ask "..."` for a one-off want); seconds | tried once: 134 files, 7 of 8 steps clean; also `survey.py POT`, one box per chunk and 27 questions, first run over the eight in [pot/results-eight/](pot/results-eight/) (read `connections.md` first) |
 | [our-two-repos/](our-two-repos/) | what willow and die-namic-games already hold about a fight engine, the dice, the card promises, the deps rules; the research behind open.md's fight-engines note | willow at its pin `370f74a`, die-namic-games at `3de61d2` (.md and .py, no `boxes/`); 1,984 files | `bash boxes/our-two-repos/rebuild.sh SCRATCH`; about 1 min | 8 of 8 answered, none flagged |
 | [looks/](looks/) | how game pages are dressed and laid out, for Die-Namic's redesign: the other GMs' screens, our own pages, and published GM screens brought in for the art on them | the four gm-projects at the same pins (.tsx .vue .css .scss .html .md only), Die-Namic's `ui/` sources at HEAD, and GM screen art from `SCREEN_ART` (default `../screen-art`, outside git: each picture with a `.md` note; pictures read by willow's ocr when tesseract is there); 1,551 files with no screen art yet, with `my-table.md`, the maintainer's own GM side in their words, and Die-Namic's design pages | `bash boxes/looks/rebuild.sh SCRATCH`, about 10 s (the index, kept in SCRATCH, rebuilds only when the pile changed: 8 s); then `bash boxes/looks/ask.sh SCRATCH "your words" ...`, about a second | 10 wants, 46 questions, none flagged |
+| [house/](house/) | where something is across the four repos a session of 2026-12-01 had side by side, and whether what `ui/` serves is fit to put up (a secret, a person's data, an outside address) | willow, die-namic-games, anti-slop-fork and safe-app-store whole, each its own index-cache index; no box of its own is needed to ask | no rebuild.sh: the six steps are in [house/stack.md](house/stack.md), paths written `<repos>` and `<scratch>`; the store's index takes 43 s, the rest under 5 | asked by hand all session; 0.1 s a question through fair-merge; it rewards rare words and misses plain ones ("what does the delivery gate require") |
 
 Each folder: `stack.md` (the wants), `words.txt` (how readers ask), `rebuild.sh`,
 `results/` (last `page.md` and step log, the machine's paths written
@@ -410,3 +411,8 @@ dm` and `dm = ...` was refused).
   (what promises each makes); one over Datasworn and the Ironsworn oracle
   tools; one over the Discord and chat GMs (samvoisin, MyGameMaster).
 - Nothing was run through willow's forge add-on, and no stack was sealed.
+- **2026-12-01, the house stack:** made without reading this file first, so
+  `looks/` (the box for the redesign, with my-table.md) was not asked before
+  a new front page and a DESIGN.md were written. Both stand to be held
+  against my-table.md. The forge was tried on a box laid `--from` four
+  places and let kernel.folder's refusal out as a traceback (willow bug #383).
