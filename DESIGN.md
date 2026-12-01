@@ -75,6 +75,14 @@ decided until he says so. Each line is marked:
   my folks are here, 10,000 and Canasta."
 - [read] Three generations, then, and every one of the five is a long game
   round a table with a running score somebody keeps.
+- [said] Yahtzee too, "forgot about that one".
+- [said] Who keeps score: "Score has been done by me, but ... I've started
+  throwing the notebook at them" (the kids).
+- [said] No running joke or grudge: "just the normal fun tropes that come
+  with them."
+- [read] The notebook is the thing in the room that matters, and it is
+  changing hands. The pages have nothing like it yet.
+- [read] No lore to be invented for the family. The fun is the games' own.
 - [open] Who is at the table. The README says "family night"; the Table page
   serves a game master with a binder. Those are different pages.
 
