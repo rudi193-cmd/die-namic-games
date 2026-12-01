@@ -9,6 +9,13 @@ decided until he says so. Each line is marked:
 - **[read]** an agent's reading, to be corrected
 - **[open]** not decided
 
+## Settled
+
+- [said] Who keeps score is chosen at the table. A game first asks who has
+  the notebook tonight; "the notebook keeps itself" is one of the answers.
+  When a person keeps it, they write the scores in and the page checks the
+  sums, speaking up only when one is off.
+
 ## Identity
 
 - [said] "I've never been one for conventional design."
