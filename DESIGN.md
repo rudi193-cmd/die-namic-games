@@ -1,0 +1,90 @@
+# DESIGN: Die-Namic's pages
+
+**A draft, not settled.** Written 2026-12-01 from what the pages already do
+and from one conversation. The owner has more to say; nothing here is
+decided until he says so. Each line is marked:
+
+- **[said]** the owner's own words or choice
+- **[built]** what the pages in `ui/` do today
+- **[read]** an agent's reading, to be corrected
+- **[open]** not decided
+
+## Identity
+
+- [said] "I've never been one for conventional design."
+- [built] Things, not screens. The front page is a cupboard: box lids
+  standing on wooden planks. A play page is a card table under one lamp: the
+  header wears the game's lid colour, the felt is that colour darkened.
+- [built] Every lid's art is a small toy that does something when poked.
+- [read] The side panels on the play pages (thin-bordered boxes, small
+  capital headings) are the one part that reads as an app, not a thing.
+- [open] Is "everything is a physical thing" the rule?
+- [open] One house with rooms (cupboard, table, parchment map), or each game
+  its own world with only the frame shared?
+
+## Personality
+
+- [said] The fun wanted is the fun of the UTETY pages, offered as "more about
+  vibe than a design choice for this page".
+- [read] What that fun is made of, from `apps/utety-chat/web` in the store:
+  - The page never admits it is joking. A sober university site, seal and
+    Latin and all, about a sentient rotisserie chicken.
+  - Deadpan. Absurd things filed like paperwork: "Gerald attends. The Street
+    performs."
+  - Jokes kept where few people read: the footer, the founding date ("Est.
+    1095, one year before Oxford"), one wrong letter ("The Syllabus is
+    Mendatory").
+  - Mock gravity about small things.
+  - The stock template used knowingly: a statistics bar that counts "1
+    Sentient Rug".
+  - Warmth. The store's VISION.md says the cast "aren't branding. They're
+    the interface."
+- [built] Die-Namic already talks this way in places: "Poke the lids", "Sit
+  down", "saves nothing", "A fact becomes canon only when you seal it."
+- [read] So: the house plays it straight, the small print is where the fun
+  lives, and the record is the straight man. No wacky visuals.
+- [open] Whether the part he likes is the deadpan, the worldbuilding, or
+  something not yet named.
+- [open] Whether the UTETY cast appears in Die-Namic at all.
+
+## Palette
+
+- [built] No single palette, on purpose. Each box has its own lid colour and
+  ink. The constants: chalk for text, wood for shelves, one yellow for "go"
+  and for stickers.
+- [built] The front page's wall is dark green with a faint stripe; play
+  pages sit on near-black.
+- [open] Everything.
+
+## Typography
+
+- [built] Bowlby One for lids and titles, Bricolage Grotesque for controls,
+  Literata for anything that reads as story, JetBrains Mono for the record's
+  commands and small labels.
+- [read] None has a written reason yet. The mono small labels are the
+  weakest: they are the smallest type on the pages and the hardest to read.
+- [open] Everything.
+
+## Mood
+
+- [built] A lit room at night. Fixed dark, with a reason in the source: "a
+  lit cupboard in any room."
+- [open] Who is at the table. The README says "family night"; the Table page
+  serves a game master with a binder. Those are different pages.
+
+## Dials
+
+- [built] As the pages stand: ENERGY 3 on the front page and 2 on the play
+  pages, RHYTHM 2, MOTION 1 (things move only when touched).
+- [open] Not declared by the owner.
+
+## For the filter
+
+Two lines antislop needs, so it asks instead of flagging:
+
+- [read] Fiction that is plainly fiction is content, not a fabricated claim.
+  What a player relies on stays true: what a game saves, and what the
+  "checked" stickers count.
+- [read] Em dashes in the owner's own writing are his voice and stay. Agents
+  add none of their own.
+- [open] Both wait on his yes.
