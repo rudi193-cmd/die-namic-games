@@ -25,6 +25,13 @@ decided until he says so. Each line is marked:
 - [built] Every lid's art is a small toy that does something when poked.
 - [read] The side panels on the play pages (thin-bordered boxes, small
   capital headings) are the one part that reads as an app, not a thing.
+- [said] The front page as he sees it: "something like the background image
+  in UTETY. An image of a stocked game shelves, and then on top, maybe
+  simple. Dice. Deck of Cards. Ttrpg..."
+- [read] UTETY's is one painted room, full width, warm and lived in (a hall
+  of worn desks, a candle, a chalkboard), with a few plain words laid over
+  it. So: the shelves become a picture of a real place, and the page on top
+  is a few doors named for what you hold, not twenty-two lids.
 - [open] Is "everything is a physical thing" the rule?
 - [open] One house with rooms (cupboard, table, parchment map), or each game
   its own world with only the frame shared?
