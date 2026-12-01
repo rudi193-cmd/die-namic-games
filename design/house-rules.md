@@ -45,11 +45,17 @@ built to these, not to a rulebook's defaults.
 
 - [open] Its name. Built under the folk game's own name, Yacht, until he
   says otherwise.
-- [open] Which card the family plays. It was built to the folk game's card,
-  where a full house is the sum of the dice and both straights are five in
-  a row for 30. The card in a Yahtzee box is not that one (a full house is
-  25, a small straight is four in a row), and "Yahtzee" is what he said
-  the family plays. Not asked before it was built.
+- [said, 2026-12-01] "The card as printed in the box, we just call it
+  Yahtzee."
+- [said, 2026-12-01] Yes to a score keeper that reads its card from the
+  binder: the family writes the card they play as a page of their own and
+  seals it, and the keeper obeys it. An agent does not write that page, and
+  nothing published here carries that game's name or its card.
+- [built] The folk game, Yacht, was built as a Willow add-on (play-yacht)
+  and then taken off the branch, whole at willow commit 6bd8e8f on
+  ccr-7f5abc2d-t1ihux. It comes back with the keeper: thrown on the record
+  and said throw by throw as the folk game, its written kind moved into the
+  keeper.
 
 ## Order
 
