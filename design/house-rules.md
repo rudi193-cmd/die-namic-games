@@ -15,10 +15,17 @@ built to these, not to a rulebook's defaults.
 - [said, 2026-12-01] 500 minimum to get on the board.
 - [said, 2026-12-01] The game stops when someone reaches 10,000: no last
   turn for the others.
-- [open] Which straights count with five dice: 1 to 5, 2 to 6, or both.
-- [open] Four and five of a kind.
-- [open] Whether scoring with all five dice lets you throw all five again.
-- [open] Single 1s and 5s (100 and 50 is the usual; not yet asked).
+- [said, 2026-12-01] Single 1s are 100 and single 5s are 50.
+- [said, 2026-12-01] Both straights count: 1 to 5 and 2 to 6.
+- [said, 2026-12-01] Past the three, "only 1s and 5s score": four 6s are
+  600, four 1s are 1,100.
+- [said, 2026-12-01] "Option to throw again or keep, at any point after the
+  meld": once something is set aside, the seat may throw what is left or
+  stop and keep the turn's points.
+- [read] So when all five dice have scored, the seat may pick all five up
+  and throw again, or stop.
+- [read] A throw with nothing in it that scores ends the turn and loses the
+  turn's points. Not said in so many words; it is the game.
 
 ## Canasta
 
