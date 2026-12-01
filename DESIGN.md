@@ -41,6 +41,14 @@ decided until he says so. Each line is marked:
 - [read] So the games are played with real pieces at the real table, and
   the page's first job is the notebook. Playing a game on the screen is the
   second thing, for when the pieces aren't to hand.
+- [said, 2026-12-01] Whose seal: "The device that is keeping score would be
+  the one that seals it." Whoever has the notebook tonight, their device
+  seals the night's scores. An agent still never seals.
+- [built, before today] The notebook is the table's box at home
+  (`~/.die-namic/table`, kept by `box/play.py`): the binder holds the rules,
+  sealed a section at a time; the record holds what happened; the table's
+  own dice are typed in and kept as said. See `box/family-night.md` and
+  `boxes/looks/my-table.md`, which were not read before this file was begun.
 
 ## Identity
 
