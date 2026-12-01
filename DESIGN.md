@@ -15,6 +15,10 @@ decided until he says so. Each line is marked:
   the notebook tonight; "the notebook keeps itself" is one of the answers.
   When a person keeps it, they write the scores in and the page checks the
   sums, speaking up only when one is off.
+- [said] The front page has four doors: Dice, Cards, Tiles, The table.
+  Puzzles are off the front.
+- [said] The front page's picture is the owner's to make, from
+  `design/front-picture-brief.md`.
 
 ## Identity
 
