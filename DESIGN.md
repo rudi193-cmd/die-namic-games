@@ -32,6 +32,15 @@ decided until he says so. Each line is marked:
   line "What's coming off the shelf tonight?", the four typefaces (unchanged
   from before), each door's one-line description, and the "still to be made"
   lines naming 10,000, Canasta and a five-dice game.
+- [said, 2026-12-01] What the notebook is: "real cards with the notebook
+  keeping score. I think that's what the notebook should really be. Rules
+  (official and house) and the score keeper."
+- [said, 2026-12-01] Hidden hands on a screen: "I do want to do hidden hands
+  at some point, but let's focus on what the table would need on all the
+  games for the notebook."
+- [read] So the games are played with real pieces at the real table, and
+  the page's first job is the notebook. Playing a game on the screen is the
+  second thing, for when the pieces aren't to hand.
 
 ## Identity
 
