@@ -362,8 +362,8 @@ style.textContent = `
 .end.on circle { fill: var(--go); stroke: var(--go); }
 .end.on text { fill: var(--go-ink); }
 .end.on:focus-visible circle { stroke: #fff; stroke-width: 3; }
-.dm-hand { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-top: 10px; }
-.dm-tile { border-radius: 7px; transition: transform .15s ease; line-height: 0; }
+.dm-hand { display: flex; flex-wrap: wrap; gap: 8px 0; justify-content: center; padding-top: 10px; }
+.dm-tile { border-radius: 7px; transition: transform .15s ease; line-height: 0; padding: 0 7px; } /* 44px to tap, the tile as wide as it was */
 .dm-tile svg { display: block; }
 .dm-tile:not(:disabled):hover, .dm-tile.chosen { transform: translateY(-10px); }
 .dm-tile.chosen { outline: 3px solid var(--go); outline-offset: 2px; }
@@ -401,7 +401,7 @@ const STROKES = [
 const figure = (n) => `<svg viewBox="0 0 60 60" class="tf" aria-hidden="true">${STROKES.slice(0, n).map((d, i) => `<path d="${d}" class="${i < 2 ? "big" : ""}"/>`).join("")}</svg>`;
 function tallyHTML(points) {
   const strokes = Math.floor(points / 5);
-  if (!strokes) return '<div class="tr nil">—</div>';
+  if (!strokes) return '<div class="tr nil">·</div>';
   const out = [];
   for (let left = strokes; left > 0; left -= 10) out.push(figure(Math.min(10, left)));
   return `<div class="tr">${out.join("")}</div>`;

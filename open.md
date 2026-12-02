@@ -349,6 +349,41 @@ first.
 - **The cup:** table dice committed when the moment is posed and revealed
   after the GM's call, in willow's dice, and in `box/fight.py` after them.
 
+## The pages, audited (2026-12-01)
+
+The pages in `ui/` were held to a filter for generic, machine-shaped
+pages, [antislop](https://github.com/miqdadbadjuber/anti-slop), after the
+fact: every finding numbered, and only the numbers the owner named fixed.
+
+- [anti-slop/audit-001-2026-12-01.md](anti-slop/audit-001-2026-12-01.md):
+  the 26 findings, each with the rule it breaks and where.
+- [anti-slop/audit-001-followup-2026-12-02.md](anti-slop/audit-001-followup-2026-12-02.md):
+  what was fixed and how it was measured, before and after.
+
+Eighteen are closed. What is still open of it, and what each waits on:
+
+- **6, the small print on the lids** fails contrast on the lighter lids
+  (the Dice lid 2.76 to 1, the Quiz lid 2.98, against 4.5).
+- **12, the front page is a fragment** with no doctype, charset or
+  viewport of its own, by design ("the host wraps"); every play page's "all
+  the games" link opens it. Fine where a host wraps it. Whether it is ever
+  opened any other way is the owner's to say.
+- **15 and 25, the direction isn't written down as settled.**
+  [DESIGN.md](DESIGN.md) is a draft: what the owner said, what the pages do,
+  and what is an agent's reading, each marked. No dials are declared.
+- **18, 19, 20, 21, 24:** small labels in capitals and mono, type under
+  12px on the lids, emoji as Lantern Fair's pieces, three lids with no toy
+  (Dominoes, Lantern Fair, Map Maker), and leftover space on Map Maker and
+  The Table.
+
+All but 12 wait on one thing: the front page being made again against the
+owner's own table ([boxes/looks/my-table.md](boxes/looks/my-table.md)),
+which the front page of 2026-12-01 was written without. That page keeps a
+notebook of names in the browser, and the table's own rule is that the
+record keeps seats, never who sat in them: the notebook is the table's box
+at home ([box/family-night.md](box/family-night.md)), with
+[design/house-rules.md](design/house-rules.md) for how the family plays.
+
 ## What a real table does that isn't in yet
 
 Gathered on 2026-11-20, after a whole journey was played end to end on a

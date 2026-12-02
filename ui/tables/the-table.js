@@ -359,7 +359,7 @@ function render(tumble) {
   frame.status(""); frame.actions("");
   const w = world();
   showMap(w);
-  frame.panel("cast", "At the table", w.characters.map((c) => `<div style="display:grid;gap:3px;${c.seat ? "" : "opacity:.7"}">
+  frame.panel("cast", "At the table", w.characters.map((c) => `<div style="display:grid;gap:3px">
     <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(c.name)}</b><span class="note">${esc(c.role || "")}${c.seat ? "" : " · not a seat"}</span></div>
     ${c.seat ? `<div style="display:flex;flex-wrap:wrap;gap:4px">${w.stats.map((st) => { const m = statOf(c, st); return `<span style="font-family:var(--mono);font-size:.7rem;padding:1px 6px;border-radius:5px;border:1px solid var(--edge);${m > (w.base_stat ?? 0) ? "color:var(--go)" : "color:var(--chalk-dim)"}">${esc(st)} ${m >= 0 ? "+" : "−"}${Math.abs(m)}</span>`; }).join("")}</div>` : ""}</div>`).join(""));
   const tonight = tonightCanon(), before = C.canon;
@@ -370,8 +370,8 @@ function render(tumble) {
   const kinds = w.offers && w.offers.length ? w.offers : ["fact"];
   frame.panel("offers", "Offers");
   if (!$("offer-form")) $("offers").innerHTML = `<div id="offer-list"></div><form id="offer-form" style="display:grid;gap:6px">
-      <select id="offer-by" aria-label="Who brings it"></select><select id="offer-kind" aria-label="What kind"></select>
-      <textarea id="offer-fact" rows="2" placeholder="A guest walks in, carrying their own light…" style="font:inherit;font-family:var(--prose);padding:8px;border-radius:8px;border:1px solid var(--edge);background:#0004;color:var(--chalk)"></textarea>
+      <label class="lab">Who brings it<select id="offer-by" class="field"></select></label><label class="lab">What kind<select id="offer-kind" class="field"></select></label>
+      <label class="lab">What they bring<textarea id="offer-fact" class="field" rows="2" placeholder="A guest walks in, carrying their own light…" style="font-family:var(--prose)"></textarea></label>
       <button class="btn ghost" type="submit">Bring it to the table</button><p class="note">An offer waits beside the story; the beats go on while it does.</p></form>`;
   const by = $("offer-by"), kind = $("offer-kind");
   const seatOpts = w.characters.filter((c) => c.seat).map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
@@ -384,7 +384,7 @@ function render(tumble) {
 
 function renderBinder(question) {
   const found = askBinder(question);
-  $("binder-results").innerHTML = !question.trim() ? "" : found.length
+  $("binder-results").innerHTML = !question.trim() ? `<p class="note" role="status">Type a question first: a name, a rule, a thing in the binder.</p>` : found.length
     ? found.map((r) => `<details style="border-top:1px solid var(--edge);padding:6px 0"><summary style="cursor:pointer"><b>${esc(r.c.path)}:${r.c.line}</b> <span class="note">· ${esc(r.why)}</span></summary><p style="margin:6px 0 0;white-space:pre-wrap;font-family:var(--prose);font-size:.9rem">${esc(r.c.text)}</p></details>`).join("") + `<p class="note">Where to look, in order: pages you named, then what your words usually mean, then the ranking. It points; it doesn't answer for the binder.</p>`
     : `<p class="note">Nothing in the binder holds those words. A word you use that the binder doesn't is a line for gm-words.txt.</p>`;
 }
@@ -422,7 +422,7 @@ document.addEventListener("submit", (e) => {
 
 window.__rank = RANK; window.__ask = askBinder; // for checking against willow
 frame.setup({ seats: false, score: false, deck: false, redraw: () => render() });
-frame.panel("binder", "Ask the binder", `<form id="binder-form" style="display:flex;gap:6px"><input id="binder-q" placeholder="what are the hound's stats" aria-label="Ask the binder" style="flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--edge);background:#0004;color:var(--chalk)"><button class="btn" type="submit">Ask</button></form><div id="binder-results" style="display:grid;gap:2px"></div>`);
+frame.panel("binder", "Ask the binder", `<form id="binder-form" style="display:grid;gap:6px"><label class="lab" for="binder-q">Your question</label><div style="display:flex;gap:6px"><input id="binder-q" class="field" placeholder="what are the hound's stats" style="flex:1"><button class="btn" type="submit">Ask</button></div></form><div id="binder-results" style="display:grid;gap:2px"></div>`);
 let first = Math.max(0, WORLDS.findIndex((w) => w.id === "lantern-fair"));
 try { const id = localStorage.getItem("dn-world"); const i = WORLDS.findIndex((w) => w.id === id); if (i >= 0) first = i; } catch (e) {}
 start(first);

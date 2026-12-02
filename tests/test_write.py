@@ -114,7 +114,7 @@ def test_where_offers_the_places_on_the_maps_and_a_number_picks_one(home):
     got = run("write.py", home, typed)
     assert got.returncode == 0, got.stdout
     assert "On the maps:\n" in got.stdout and "The stalls (The Lantern Fair map)" in got.stdout
-    assert "the cooling hall (Ironworks — Last Pour map)" in got.stdout  # a world found by its id, not its file
+    assert "the cooling hall (Ironworks: Last Pour map)" in got.stdout  # a world found by its id, not its file
     story = (table(home) / "stories" / "the-garden-egg.md").read_text()
     assert "## Places\n\n- the-stalls: The stalls\n" in story  # the map's own name, so the Table lights it
 

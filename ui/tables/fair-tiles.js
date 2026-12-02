@@ -234,6 +234,51 @@ class FairBoard {
     svg.addEventListener("pointercancel", (e) => { pts.delete(e.pointerId); pinch = null; });
     svg.addEventListener("wheel", (e) => { e.preventDefault(); this.zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
     window.addEventListener("resize", () => this.apply());
+    /* the board under a keyboard: a marker moved a square at a time (a quarter
+       of one with Shift, for a place inside a tile), Enter or Space a tap
+       where it stands, plus and minus to zoom. The marker shows only while
+       keys are in use, and the view follows it. */
+    svg.setAttribute("tabindex", "0");
+    svg.setAttribute("role", "application");
+    svg.setAttribute("aria-label", "The board. Arrow keys move the marker a square, with Shift a quarter of one. Enter or Space taps where it stands. Plus and minus zoom.");
+    const cur = document.createElement("div"), say = document.createElement("div");
+    cur.className = "fb-cur"; cur.hidden = true; cur.innerHTML = "<i></i>";
+    say.className = "sr"; say.setAttribute("aria-live", "polite");
+    wrap.append(cur, say);
+    this.cur = null;
+    this.mark = () => {
+      const m = svg.getScreenCTM();
+      if (cur.hidden || !this.cur || !m) return;
+      const r = wrap.getBoundingClientRect();
+      const at = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(m); return [q.x - r.left, q.y - r.top]; };
+      const cx = Math.floor(this.cur[0] / 100) * 100, cy = Math.floor(this.cur[1] / 100) * 100;
+      const [x0, y0] = at(cx, cy), [x1, y1] = at(cx + 100, cy + 100), [px, py] = at(...this.cur);
+      Object.assign(cur.style, { left: `${x0}px`, top: `${y0}px`, width: `${x1 - x0}px`, height: `${y1 - y0}px` });
+      Object.assign(cur.firstChild.style, { left: `${px - x0}px`, top: `${py - y0}px` });
+    };
+    svg.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      const zoom = { "+": 1.3, "=": 1.3, "-": 1 / 1.3 }[e.key], tap = e.key === "Enter" || e.key === " ";
+      if (!(step || zoom || tap) || e.ctrlKey || e.metaKey || e.altKey || !this.view) return;
+      e.preventDefault();
+      if (!this.cur) { // first key: the marker comes up on the square in the middle of what's in sight
+        const h = this.view.w / this.aspect();
+        this.cur = [Math.floor((this.view.x + this.view.w / 2) / 100) * 100 + 50, Math.floor((this.view.y + h / 2) / 100) * 100 + 50];
+      } else if (step && !cur.hidden) {
+        const d = e.shiftKey ? 25 : 100;
+        this.cur = [this.cur[0] + step[0] * d, this.cur[1] + step[1] * d];
+      }
+      cur.hidden = false;
+      if (zoom) { const r = wrap.getBoundingClientRect(); this.zoomAt(zoom, r.left + r.width / 2, r.top + r.height / 2); }
+      const col = Math.floor(this.cur[0] / 100), row = Math.floor(this.cur[1] / 100);
+      this.keep(col, row);
+      this.apply();
+      if (tap) onTap(...this.cur);
+      this.apply();
+      say.textContent = `${tap ? "tapped " : ""}square ${col}, ${row}`;
+    });
+    svg.addEventListener("blur", () => { cur.hidden = true; });
+    svg.addEventListener("pointerdown", () => { cur.hidden = true; });
   }
   aspect() { return this.wrap.clientWidth / Math.max(1, this.wrap.clientHeight); }
   toBoard(cx, cy) { const p = this.svg.createSVGPoint(); p.x = cx; p.y = cy; const q = p.matrixTransform(this.svg.getScreenCTM().inverse()); return [q.x, q.y]; }
@@ -263,7 +308,10 @@ class FairBoard {
     this.view = { x: bx - (bx - this.view.x) * k, y: by - (by - this.view.y) * k, w };
     this.apply();
   }
-  apply() { if (this.view) this.svg.setAttribute("viewBox", `${this.view.x} ${this.view.y} ${this.view.w} ${this.view.w / this.aspect()}`); }
+  apply() {
+    if (this.view) this.svg.setAttribute("viewBox", `${this.view.x} ${this.view.y} ${this.view.w} ${this.view.w / this.aspect()}`);
+    if (this.mark) this.mark();
+  }
 }
 /* where on the board a point on a tile is, the tile turned as it lies */
 function onBoard(t, ax, ay) {
@@ -276,8 +324,11 @@ function onBoard(t, ax, ay) {
   s.textContent = `
 .fb-wrap { position: relative; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 100% at 50% 30%, #1c1a2e, #0d0c16); box-shadow: inset 0 0 30px #000a; }
 .fb-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.fb-svg:focus-visible { outline: 3px solid var(--go); outline-offset: -3px; }
+.fb-cur { position: absolute; box-sizing: border-box; border: 3px solid var(--go); border-radius: 6px; box-shadow: 0 0 0 2px #000c, inset 0 0 0 2px #000c; pointer-events: none; }
+.fb-cur i { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 2px #000; }
 .fb-tools { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
-.fb-tools button { width: 40px; height: 40px; border-radius: 10px; background: #0008; color: var(--chalk); font-size: 1.2rem; font-weight: 800; border: 1px solid #ffffff30; }`;
+.fb-tools button { width: 44px; height: 44px; border-radius: 10px; background: #0008; color: var(--chalk); font-size: 1.2rem; font-weight: 800; border: 1px solid #ffffff30; }`;
   document.head.append(s);
 }
 

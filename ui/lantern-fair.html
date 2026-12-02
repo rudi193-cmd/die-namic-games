@@ -12,12 +12,13 @@
 :root {
   --lid: #b8263f;
   --lid-ink: #fff0f2;
+  --band: color-mix(in srgb, var(--lid) 74%, #000); /* the lid's colour, deep enough for its ink to read on: 4.5:1 or better on every lid */
   --felt: color-mix(in srgb, var(--lid) 22%, #0d1513);
   --felt-2: color-mix(in srgb, var(--lid) 14%, #0a100f);
   --rail: color-mix(in srgb, var(--lid) 30%, #2a1a10);
   --chalk: #f4ecdc;
   --chalk-dim: #c6c0b2;
-  --chalk-faint: #8d897e;
+  --chalk-faint: #a39f93; /* 4.5:1 or better on every game's felt, the lightest among them */
   --edge: #ffffff1c;
   --card: #fffaf0;
   --card-edge: #d8ccb4;
@@ -34,23 +35,24 @@
 * { box-sizing: border-box; }
 body { background: #0b1110; color: var(--chalk); font-family: var(--ui); font-size: 15px; line-height: 1.45; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
-button:disabled { cursor: default; }
+button:disabled { cursor: not-allowed; }
+select { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 
-.band { background: var(--lid); color: var(--lid-ink); }
+.band { background: var(--band); color: var(--lid-ink); }
 .band-in, .wrap {
   max-width: 1240px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .band-in { padding-block: 16px 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: end; justify-content: space-between; }
-.back { font-weight: 800; font-size: 0.85rem; color: inherit; text-decoration: none; opacity: 0.85; }
-.back:hover { opacity: 1; text-decoration: underline; }
+.back { font-weight: 800; font-size: 0.85rem; color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.back:hover { text-decoration: underline; }
 h1 { font-family: var(--lid-font); font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; margin: 4px 0 0; }
-.line { font-family: var(--prose); margin: 6px 0 0; max-width: 60ch; opacity: 0.9; }
+.line { font-family: var(--prose); margin: 6px 0 0; max-width: 60ch; }
 .toggles { display: flex; gap: 8px; flex-wrap: wrap; }
-.toggle { font-weight: 700; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--lid-ink) 45%, transparent); }
-.toggle[aria-pressed="true"] { background: var(--lid-ink); color: var(--lid); border-color: var(--lid-ink); }
+.toggle { font-weight: 700; font-size: 0.82rem; padding: 6px 12px; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--lid-ink) 45%, transparent); }
+.toggle[aria-pressed="true"] { background: var(--lid-ink); color: var(--band); border-color: var(--lid-ink); }
 
 .wrap { padding-block: 20px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
 @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
@@ -82,7 +84,7 @@ h1 { font-family: var(--lid-font); font-weight: 400; font-size: clamp(2rem, 5vw,
 .stage { min-height: 260px; display: grid; place-items: center; gap: 10px; min-width: 0; } /* a game with no seats: its whole felt */
 .mine { display: grid; gap: 8px; justify-items: center; }
 .mine .seat-name { font-size: 0.9rem; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; min-height: 40px; align-items: center; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; min-height: 44px; align-items: center; }
 @media (max-width: 560px) {
   .ring { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "west north east" "middle middle middle"; }
   .felt { padding: 10px; border-width: 7px; }
@@ -152,7 +154,7 @@ button.pc:disabled { filter: brightness(0.62) saturate(0.6); }
 .seat.out { opacity: 0.4; }
 .count { font-family: var(--mono); font-size: 0.75rem; color: var(--chalk-dim); text-align: center; }
 
-.btn { border-radius: 9px; padding: 9px 18px; font-weight: 800; background: var(--go); color: var(--go-ink); }
+.btn { border-radius: 9px; padding: 9px 18px; min-height: 44px; font-weight: 800; background: var(--go); color: var(--go-ink); }
 .btn:hover:not(:disabled) { filter: brightness(1.08); }
 .btn:disabled { opacity: 0.4; }
 .btn.ghost { background: transparent; color: var(--chalk); border: 2px solid var(--edge); }
@@ -163,6 +165,10 @@ button.pc:disabled { filter: brightness(0.62) saturate(0.6); }
 /* the side */
 .side { display: grid; gap: 14px; min-width: 0; }
 .panel { border: 1px solid var(--edge); border-radius: 12px; padding: 14px; display: grid; gap: 10px; background: #ffffff06; min-width: 0; }
+.panel > * { min-width: 0; } /* a wide line inside (a command, a map's JSON) scrolls in its own box, never widens the panel */
+main input:not([type=checkbox]):not([type=radio]), main select { min-height: 44px; } /* a field is tall enough to tap, whatever its game dressed it in */
+.lab { display: grid; gap: 4px; font-weight: 700; font-size: 0.82rem; color: var(--chalk-dim); }
+.field { font: inherit; font-weight: 500; color: var(--chalk); background: #0006; border: 1px solid var(--edge); border-radius: 9px; padding: 9px 10px; min-height: 44px; min-width: 0; }
 .panel h2 { margin: 0; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--chalk-dim); font-weight: 800; }
 .panel p { margin: 0; }
 .note { font-size: 0.82rem; color: var(--chalk-faint); font-family: var(--prose); }
@@ -180,7 +186,7 @@ table.sheet { width: 100%; border-collapse: collapse; font-variant-numeric: tabu
 ol.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 260px; overflow-y: auto; font-size: 0.85rem; }
 ol.log li { color: var(--chalk-dim); }
 ol.log li b { color: var(--chalk); }
-details.record summary { cursor: pointer; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--chalk-dim); font-weight: 800; }
+details.record summary { cursor: pointer; padding-block: 14px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--chalk-dim); font-weight: 800; }
 .cmds { margin: 10px 0 0; background: #00000055; border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: 0.72rem; line-height: 1.7; white-space: pre; }
 @media (prefers-reduced-motion: reduce) { .pc { transition: none; } }
 </style>
@@ -220,7 +226,7 @@ details.record summary { cursor: pointer; font-size: 0.72rem; letter-spacing: 0.
 
 <script>
 /* ---------- the frame: what every card game here shares ---------- */
-const GAME = {"id": "lantern-fair", "title": "Lantern Fair", "summary": "Build the night market on the river, tile by tile: match canal to canal and lane to lane, hang your lanterns, and score what you close.", "commands": [], "notes": "", "came": "A tile-laying game made for Die-Namic on 2026-11-26, set in the box's own Lantern Fair: canals, lanes and stalls, one of them dark.", "checked": "", "card": "", "sketch": true, "name": "Lantern Fair", "lid": "#2b2550", "ink": "#ffd98a", "uses": ["fair-tiles"], "also": [], "decks": [], "maps": [{"world": "clockwork-cellar", "set": "cellar", "seed": "the clockwork cellar", "tiles": [[-2, -6, "bridge-stall", 2], [-1, -6, "square-three-mouth", 1], [-2, -5, "canal-bend", 0], [-3, -4, "square-edge", 1], [-2, -4, "square-edge", 3], [-1, -4, "square-three", 1], [-2, -3, "lane-stall", 3], [0, -3, "landing", 1], [1, -3, "lane-bend", 0], [-3, -2, "well", 0], [-2, -2, "lane-stall", 3], [-1, -2, "crossing", 3], [0, -2, "bridge", 2], [1, -2, "lane", 1], [2, -2, "bridge", 2], [-2, -1, "lane-bend", 1], [-1, -1, "lane-bend", 3], [0, -1, "canal", 2], [-3, 0, "square-corner", 2], [-2, 0, "lane", 2], [0, 0, "start", 0], [1, 0, "square-three-mouth", 1], [-2, 1, "crossing", 2], [0, 1, "canal", 2], [1, 1, "square-through", 2], [-3, 2, "fork", 1], [-2, 2, "lane-dark", 2], [1, 2, "square-mouth", 0], [2, 2, "square-three", 1], [1, 3, "square-corner-mouths", 2]], "places": [{"name": "The gear cellar", "at": "1,0:sq"}, {"name": "The mill stair", "at": "0,-3:ld"}]}, {"world": "ironworks-last-pour", "set": "ironworks", "seed": "the last pour", "tiles": [[0, -4, "well", 1], [0, -3, "bridge-stall", 1], [1, -3, "canal-bend", 3], [2, -3, "fork", 3], [-3, -2, "stall-end", 1], [0, -2, "square-three-mouth", 2], [1, -2, "square-edge", 3], [-3, -1, "lane-stall", 1], [-2, -1, "bridge", 2], [-1, -1, "lane", 1], [1, -1, "square-edge", 2], [-3, 0, "square-edge", 3], [-1, 0, "lane-dark", 3], [0, 0, "start", 0], [1, 0, "square-three-mouth", 1], [2, 0, "square-three", 0], [-3, 1, "lane", 3], [-1, 1, "canal", 1], [1, 1, "square-full", 3], [-3, 2, "square-mouth", 3], [-2, 2, "square-corner-mouths", 0], [-1, 2, "square-three", 2], [0, 2, "square-mouth", 3], [-2, 3, "lane-stall", 0], [-2, 4, "lane", 2], [-1, 4, "stall-end", 2], [0, 4, "square-through", 0], [-3, 5, "lane-stall", 0], [-2, 5, "lane-dark", 2], [-1, 5, "canal-bend", 1]], "places": [{"name": "the condemned gate", "at": "0,0:br"}, {"name": "the cooling hall", "at": "1,0:sq"}]}, {"world": "lantern-fair", "seed": "the lantern fair", "tiles": [[0, -5, "fork", 0], [1, -5, "canal-bend", 3], [1, -4, "square-edge", 1], [0, -3, "lane-bend", 0], [1, -3, "lane-bend", 2], [0, -2, "fork", 0], [1, -2, "bridge", 3], [-1, -1, "square-three", 3], [0, -1, "canal", 0], [0, 0, "start", 0], [1, 0, "lane", 1], [1, 1, "stall-end", 3], [2, 1, "lane-stall", 3], [3, 1, "lane-stall", 1], [4, 1, "lane-dark", 1], [-2, 2, "square-edge", 2], [-1, 2, "square-through", 0], [0, 2, "lane-bend", 1], [1, 2, "square-mouth", 1], [2, 2, "square-mouth", 3], [3, 2, "dark-end", 1], [1, 3, "lane", 1], [2, 3, "lane", 3], [1, 4, "landing", 0]], "places": [{"name": "The lantern bridge", "at": "0,0:br"}, {"name": "The stalls", "at": "1,1:c"}]}], "symbolSets": [], "worlds": [{"id": "aetheris-the-waking-tide", "title": "Aetheris — The Waking Tide", "places": ["the seawall", "the engine gallery"]}, {"id": "clockwork-cellar", "title": "The Clockwork Cellar", "places": ["The mill stair", "The gear cellar"]}, {"id": "hasbeen-late-shift", "title": "Hasbeen — Late Shift", "places": ["the empty floor"]}, {"id": "ironworks-last-pour", "title": "Ironworks — Last Pour", "places": ["the condemned gate", "the cooling hall"]}, {"id": "lantern-fair", "title": "The Lantern Fair", "places": ["The stalls", "The lantern bridge"]}, {"id": "the-wasp-nest", "title": "The Wasp Nest", "places": ["The cellar ceiling", "Cogwen's workshop"]}]}; // this game's words, from its README, and its lid
+const GAME = {"id": "lantern-fair", "title": "Lantern Fair", "summary": "Build the night market on the river, tile by tile: match canal to canal and lane to lane, hang your lanterns, and score what you close.", "commands": [], "notes": "", "came": "A tile-laying game made for Die-Namic on 2026-11-26, set in the box's own Lantern Fair: canals, lanes and stalls, one of them dark.", "checked": "", "card": "", "sketch": true, "name": "Lantern Fair", "lid": "#2b2550", "ink": "#ffd98a", "uses": ["fair-tiles"], "also": [], "decks": [], "maps": [{"world": "clockwork-cellar", "set": "cellar", "seed": "the clockwork cellar", "tiles": [[-2, -6, "bridge-stall", 2], [-1, -6, "square-three-mouth", 1], [-2, -5, "canal-bend", 0], [-3, -4, "square-edge", 1], [-2, -4, "square-edge", 3], [-1, -4, "square-three", 1], [-2, -3, "lane-stall", 3], [0, -3, "landing", 1], [1, -3, "lane-bend", 0], [-3, -2, "well", 0], [-2, -2, "lane-stall", 3], [-1, -2, "crossing", 3], [0, -2, "bridge", 2], [1, -2, "lane", 1], [2, -2, "bridge", 2], [-2, -1, "lane-bend", 1], [-1, -1, "lane-bend", 3], [0, -1, "canal", 2], [-3, 0, "square-corner", 2], [-2, 0, "lane", 2], [0, 0, "start", 0], [1, 0, "square-three-mouth", 1], [-2, 1, "crossing", 2], [0, 1, "canal", 2], [1, 1, "square-through", 2], [-3, 2, "fork", 1], [-2, 2, "lane-dark", 2], [1, 2, "square-mouth", 0], [2, 2, "square-three", 1], [1, 3, "square-corner-mouths", 2]], "places": [{"name": "The gear cellar", "at": "1,0:sq"}, {"name": "The mill stair", "at": "0,-3:ld"}]}, {"world": "ironworks-last-pour", "set": "ironworks", "seed": "the last pour", "tiles": [[0, -4, "well", 1], [0, -3, "bridge-stall", 1], [1, -3, "canal-bend", 3], [2, -3, "fork", 3], [-3, -2, "stall-end", 1], [0, -2, "square-three-mouth", 2], [1, -2, "square-edge", 3], [-3, -1, "lane-stall", 1], [-2, -1, "bridge", 2], [-1, -1, "lane", 1], [1, -1, "square-edge", 2], [-3, 0, "square-edge", 3], [-1, 0, "lane-dark", 3], [0, 0, "start", 0], [1, 0, "square-three-mouth", 1], [2, 0, "square-three", 0], [-3, 1, "lane", 3], [-1, 1, "canal", 1], [1, 1, "square-full", 3], [-3, 2, "square-mouth", 3], [-2, 2, "square-corner-mouths", 0], [-1, 2, "square-three", 2], [0, 2, "square-mouth", 3], [-2, 3, "lane-stall", 0], [-2, 4, "lane", 2], [-1, 4, "stall-end", 2], [0, 4, "square-through", 0], [-3, 5, "lane-stall", 0], [-2, 5, "lane-dark", 2], [-1, 5, "canal-bend", 1]], "places": [{"name": "the condemned gate", "at": "0,0:br"}, {"name": "the cooling hall", "at": "1,0:sq"}]}, {"world": "lantern-fair", "seed": "the lantern fair", "tiles": [[0, -5, "fork", 0], [1, -5, "canal-bend", 3], [1, -4, "square-edge", 1], [0, -3, "lane-bend", 0], [1, -3, "lane-bend", 2], [0, -2, "fork", 0], [1, -2, "bridge", 3], [-1, -1, "square-three", 3], [0, -1, "canal", 0], [0, 0, "start", 0], [1, 0, "lane", 1], [1, 1, "stall-end", 3], [2, 1, "lane-stall", 3], [3, 1, "lane-stall", 1], [4, 1, "lane-dark", 1], [-2, 2, "square-edge", 2], [-1, 2, "square-through", 0], [0, 2, "lane-bend", 1], [1, 2, "square-mouth", 1], [2, 2, "square-mouth", 3], [3, 2, "dark-end", 1], [1, 3, "lane", 1], [2, 3, "lane", 3], [1, 4, "landing", 0]], "places": [{"name": "The lantern bridge", "at": "0,0:br"}, {"name": "The stalls", "at": "1,1:c"}]}], "symbolSets": [], "worlds": [{"id": "aetheris-the-waking-tide", "title": "Aetheris: The Waking Tide", "places": ["the seawall", "the engine gallery"]}, {"id": "clockwork-cellar", "title": "The Clockwork Cellar", "places": ["The mill stair", "The gear cellar"]}, {"id": "hasbeen-late-shift", "title": "Hasbeen: Late Shift", "places": ["the empty floor"]}, {"id": "ironworks-last-pour", "title": "Ironworks: Last Pour", "places": ["the condemned gate", "the cooling hall"]}, {"id": "lantern-fair", "title": "The Lantern Fair", "places": ["The stalls", "The lantern bridge"]}, {"id": "the-wasp-nest", "title": "The Wasp Nest", "places": ["The cellar ceiling", "Cogwen's workshop"]}]}; // this game's words, from its README, and its lid
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -713,6 +719,51 @@ class FairBoard {
     svg.addEventListener("pointercancel", (e) => { pts.delete(e.pointerId); pinch = null; });
     svg.addEventListener("wheel", (e) => { e.preventDefault(); this.zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
     window.addEventListener("resize", () => this.apply());
+    /* the board under a keyboard: a marker moved a square at a time (a quarter
+       of one with Shift, for a place inside a tile), Enter or Space a tap
+       where it stands, plus and minus to zoom. The marker shows only while
+       keys are in use, and the view follows it. */
+    svg.setAttribute("tabindex", "0");
+    svg.setAttribute("role", "application");
+    svg.setAttribute("aria-label", "The board. Arrow keys move the marker a square, with Shift a quarter of one. Enter or Space taps where it stands. Plus and minus zoom.");
+    const cur = document.createElement("div"), say = document.createElement("div");
+    cur.className = "fb-cur"; cur.hidden = true; cur.innerHTML = "<i></i>";
+    say.className = "sr"; say.setAttribute("aria-live", "polite");
+    wrap.append(cur, say);
+    this.cur = null;
+    this.mark = () => {
+      const m = svg.getScreenCTM();
+      if (cur.hidden || !this.cur || !m) return;
+      const r = wrap.getBoundingClientRect();
+      const at = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(m); return [q.x - r.left, q.y - r.top]; };
+      const cx = Math.floor(this.cur[0] / 100) * 100, cy = Math.floor(this.cur[1] / 100) * 100;
+      const [x0, y0] = at(cx, cy), [x1, y1] = at(cx + 100, cy + 100), [px, py] = at(...this.cur);
+      Object.assign(cur.style, { left: `${x0}px`, top: `${y0}px`, width: `${x1 - x0}px`, height: `${y1 - y0}px` });
+      Object.assign(cur.firstChild.style, { left: `${px - x0}px`, top: `${py - y0}px` });
+    };
+    svg.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      const zoom = { "+": 1.3, "=": 1.3, "-": 1 / 1.3 }[e.key], tap = e.key === "Enter" || e.key === " ";
+      if (!(step || zoom || tap) || e.ctrlKey || e.metaKey || e.altKey || !this.view) return;
+      e.preventDefault();
+      if (!this.cur) { // first key: the marker comes up on the square in the middle of what's in sight
+        const h = this.view.w / this.aspect();
+        this.cur = [Math.floor((this.view.x + this.view.w / 2) / 100) * 100 + 50, Math.floor((this.view.y + h / 2) / 100) * 100 + 50];
+      } else if (step && !cur.hidden) {
+        const d = e.shiftKey ? 25 : 100;
+        this.cur = [this.cur[0] + step[0] * d, this.cur[1] + step[1] * d];
+      }
+      cur.hidden = false;
+      if (zoom) { const r = wrap.getBoundingClientRect(); this.zoomAt(zoom, r.left + r.width / 2, r.top + r.height / 2); }
+      const col = Math.floor(this.cur[0] / 100), row = Math.floor(this.cur[1] / 100);
+      this.keep(col, row);
+      this.apply();
+      if (tap) onTap(...this.cur);
+      this.apply();
+      say.textContent = `${tap ? "tapped " : ""}square ${col}, ${row}`;
+    });
+    svg.addEventListener("blur", () => { cur.hidden = true; });
+    svg.addEventListener("pointerdown", () => { cur.hidden = true; });
   }
   aspect() { return this.wrap.clientWidth / Math.max(1, this.wrap.clientHeight); }
   toBoard(cx, cy) { const p = this.svg.createSVGPoint(); p.x = cx; p.y = cy; const q = p.matrixTransform(this.svg.getScreenCTM().inverse()); return [q.x, q.y]; }
@@ -742,7 +793,10 @@ class FairBoard {
     this.view = { x: bx - (bx - this.view.x) * k, y: by - (by - this.view.y) * k, w };
     this.apply();
   }
-  apply() { if (this.view) this.svg.setAttribute("viewBox", `${this.view.x} ${this.view.y} ${this.view.w} ${this.view.w / this.aspect()}`); }
+  apply() {
+    if (this.view) this.svg.setAttribute("viewBox", `${this.view.x} ${this.view.y} ${this.view.w} ${this.view.w / this.aspect()}`);
+    if (this.mark) this.mark();
+  }
 }
 /* where on the board a point on a tile is, the tile turned as it lies */
 function onBoard(t, ax, ay) {
@@ -755,8 +809,11 @@ function onBoard(t, ax, ay) {
   s.textContent = `
 .fb-wrap { position: relative; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 100% at 50% 30%, #1c1a2e, #0d0c16); box-shadow: inset 0 0 30px #000a; }
 .fb-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.fb-svg:focus-visible { outline: 3px solid var(--go); outline-offset: -3px; }
+.fb-cur { position: absolute; box-sizing: border-box; border: 3px solid var(--go); border-radius: 6px; box-shadow: 0 0 0 2px #000c, inset 0 0 0 2px #000c; pointer-events: none; }
+.fb-cur i { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 2px #000; }
 .fb-tools { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
-.fb-tools button { width: 40px; height: 40px; border-radius: 10px; background: #0008; color: var(--chalk); font-size: 1.2rem; font-weight: 800; border: 1px solid #ffffff30; }`;
+.fb-tools button { width: 44px; height: 44px; border-radius: 10px; background: #0008; color: var(--chalk); font-size: 1.2rem; font-weight: 800; border: 1px solid #ffffff30; }`;
   document.head.append(s);
 }
 
