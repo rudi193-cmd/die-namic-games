@@ -30,6 +30,11 @@ decided until he says so. Each line is marked:
   not read it yet, and the open notebook says so.
 - [said] The notebook takes nicknames and initials, not full names: "Anyone
   sitting at the table would remember who those people were." (2026-12-02)
+- [said] A nickname at the table is the same kind of thing as a character
+  in a story: "Characters in a story, are just nicknames for that character.
+  They could even have their own nicknames for their characters." So the
+  table's rule, that the record keeps characters and seats and never who sat
+  in them, holds the notebook as it is written. (2026-12-02)
 - [read] Still an agent's choices on the front page, to be corrected: the
   line "What's coming off the shelf tonight?", the four typefaces (unchanged
   from before), each door's one-line description, and the "still to be made"

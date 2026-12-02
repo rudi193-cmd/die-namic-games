@@ -381,9 +381,11 @@ owner's own table ([boxes/looks/my-table.md](boxes/looks/my-table.md)),
 which the front page of 2026-12-01 was written without. That page keeps
 its notebook in the browser. On 2026-12-02 the owner said nicknames and
 initials are fine there, since anyone at the table knows who they are, and
-the page now asks for those. The table's sealed rule still reads "never who
-sat in them" (`box/binder/house-rules.md`, Sitting down), and its wording is
-the owner's. What is left is where it is kept: the notebook is the table's box
+the page now asks for those. The table's sealed rule, that the record
+keeps characters and seats and never who sat in them
+(`box/binder/house-rules.md`, Sitting down), stands as written: by the
+owner's reading a nickname is what a character's name is, and a character
+may have a nickname of its own. What is left is where it is kept: the notebook is the table's box
 at home ([box/family-night.md](box/family-night.md)), with
 [design/house-rules.md](design/house-rules.md) for how the family plays.
 
