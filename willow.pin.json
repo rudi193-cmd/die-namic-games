@@ -28,6 +28,7 @@
     "play-odds",
     "play-quiz",
     "play-tarot",
+    "play-ten-thousand",
     "random-passage",
     "record-history",
     "rules",
@@ -183,6 +184,8 @@
     "adapters/deps/play-fight5e/requirements.txt": "353cec572af58d19bbe7e1db4638f648908b60d0217e681e007dab9f202c5c9f",
     "adapters/deps/play-fight5e/statblocks.py": "f51ab0bf642d6541fec5adb3fc27c119c69036733e9340db7742393cf9a12e56",
     "adapters/stdlib/play-dominoes/README.md": "cadf115ccecdc4da60bf2ff360c2c5f92c651b496262c0d86f3b27d281de2016",
-    "adapters/stdlib/play-dominoes/play_dominoes.py": "cf34d6cdb2b9f5729b240a0b363f1c989630586f1ff38e3ea73af11ed782ed64"
+    "adapters/stdlib/play-dominoes/play_dominoes.py": "cf34d6cdb2b9f5729b240a0b363f1c989630586f1ff38e3ea73af11ed782ed64",
+    "adapters/stdlib/play-ten-thousand/README.md": "cb31f0579ca0b5971a6c2544a0b40ae21a0bd7da67275f2da663ce5d96e79bf9",
+    "adapters/stdlib/play-ten-thousand/play_ten_thousand.py": "0ecdf95e3a263d251a522edee103665af9bf25b81b222fc98db73bd38186a9d3"
   }
 }

@@ -39,6 +39,7 @@ FIRST = {
     "play-odds": (False, ["2d6", "--bands", "10,7"]),
     "play-quiz": (True, ["ask"]),
     "play-tarot": (True, ["draw"]),
+    "play-ten-thousand": (True, ["new", "3", "--written"]),
     "verse": (True, []),
 }
 

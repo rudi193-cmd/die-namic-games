@@ -262,7 +262,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* What the folder can't say: which shelf, the lid's colours, and what its art does. */
 const DOORS = [
-  { id: "dice", name: "Dice", line: "Throw something and see.", toCome: "Still to be made for this shelf: 10,000, and a five-dice game with a scorecard." },
+  { id: "dice", name: "Dice", line: "Throw something and see.", toCome: "Still to be made for this shelf: a five-dice game with a scorecard." },
   { id: "cards", name: "Cards", line: "A deck, a hand, a trick.", toCome: "Still to be made for this shelf: Canasta." },
   { id: "tiles", name: "Tiles", line: "Lay one down and see what it joins." },
   { id: "table", name: "The table", line: "A story told round it, with dice." },
@@ -284,6 +284,7 @@ const LIDS = {
   "play-dice":         { shelf: "dice",   name: "Dice",           lid: "#2a9d8f", ink: "#f0fffc", art: "#00000020" },
   "play-dice5e":       { shelf: "dice",   name: "Fancy Dice",     lid: "#4a2c82", ink: "#f2eaff", art: "#ffffff14" },
   "play-liars-dice":   { shelf: "dice",   name: "Liar's Dice",    lid: "#2f2f2f", ink: "#ffd34d", art: "#ffffff10" },
+  "play-ten-thousand": { shelf: "dice",   name: "10,000",         lid: "#8a3324", ink: "#fff3e2", art: "#00000026" },
   "play-odds":         { shelf: "dice",   name: "Odds",           lid: "#f2e4c4", ink: "#2b241a", art: "#00000010" },
   "play-tarot":        { shelf: "cards",  name: "Tarot",          lid: "#0f3d3a", ink: "#f1d9a0", art: "#ffffff10" },
   "play-catgrid":      { shelf: "back",   name: "Catgrid",        lid: "#f6b8c8", ink: "#3a1020", art: "#ffffff70" },
@@ -425,6 +426,27 @@ const TOYS = {
       el.innerHTML = `<div class="toy stack"><div class="dice" style="transform:scale(.75);margin:-6px 0;flex-wrap:nowrap">${r.map((n, i) => die(n, (i === low ? "dim " : "") + (sp ? "spin" : ""))).join("")}</div><div class="big">${total}</div><div class="cap">4d6 keep 3</div></div><span class="hint">tap to roll a stat</span>`;
     };
     el.addEventListener("click", () => { r = [0, 0, 0, 0].map(() => 1 + rnd(6)); draw(true); }); draw();
+  },
+  "play-ten-thousand"(el) {
+    // the family's table: five dice, a 1 is 100, a 5 is 50, three of a face 100 times it (1s 1,000), five in a row 500
+    const made = (d) => {
+      const s = [...d].sort().join("");
+      if (s === "12345" || s === "23456") return 500;
+      let p = 0;
+      for (let f = 1; f <= 6; f++) {
+        let n = d.filter((x) => x === f).length;
+        if (n >= 3) { p += f === 1 ? 1000 : 100 * f; n -= 3; }
+        p += n * (f === 1 ? 100 : f === 5 ? 50 : 0);
+      }
+      return p;
+    };
+    let d = [1, 5, 2, 3, 3];
+    const draw = (fresh) => {
+      const p = made(d);
+      el.innerHTML = `<div class="toy stack" style="gap:6px"><div class="dice" style="gap:5px">${d.map((n) => `<div style="zoom:.62">${die(n, fresh ? "spin" : "")}</div>`).join("")}</div>
+        <div class="big">${p || "nothing"}</div><div class="cap">${p ? "set aside, or throw on" : "the turn is lost"}</div></div><span class="hint">tap to throw five</span>`;
+    };
+    el.addEventListener("click", () => { d = d.map(() => 1 + rnd(6)); draw(true); }); draw();
   },
   "play-liars-dice"(el) {
     let open = false, cup = [5, 2, 5, 1, 6];
