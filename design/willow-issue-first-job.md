@@ -1,7 +1,8 @@
 # For willow: the `first` job is the slowest job on any pull request that adds an add-on
 
-Written up on 2026-12-02 for the maintainer to file, from what willow #406
-showed. Laid out as willow's "Something is wrong" form asks.
+Written up on 2026-12-02 from what willow #406 showed, and filed the same
+day on the owner's word as willow #407. Laid out as willow's "Something is
+wrong" form asks. Kept as what was sent.
 
 **Title:** `first` runs for 36 minutes on a pull request that adds an add-on, longer than every job it is meant to come before
 
