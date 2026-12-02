@@ -545,6 +545,7 @@ const FATE = { dies: "It dies out", still: "It settles still", oscillator: "It o
 
 let opts = { seed: seedWords(), size: 16, density: 35, generations: 64, rule: "B3/S23" };
 let G = null, gen = 0, timer = null, speed = 6, drawn = null, sheet = [];
+let mark = null, keys = false; // the cell the keyboard's marker is on, and whether keys are in use on the board
 
 function start(fromDrawn) {
   stop();
@@ -598,7 +599,7 @@ function render() {
     <div id="lifeview"></div>
     <div id="lifectl"></div>
     <div class="actions" style="gap:8px"><label class="count" for="speed">Speed</label><input id="speed" type="range" min="1" max="30" value="${speed}"></div>`);
-  $("lifeview").innerHTML = `<canvas id="life" width="${v.w * px}" height="${v.h * px}" style="max-width:100%;background:#06100a;border-radius:8px;box-shadow:0 10px 24px -12px #000;cursor:${timer ? "default" : "crosshair"};image-rendering:pixelated" role="img" aria-label="Generation ${gen}, ${G ? G.boards[gen].size : 0} cells alive"></canvas>`;
+  $("lifeview").innerHTML = `<canvas id="life" width="${v.w * px}" height="${v.h * px}" style="max-width:100%;background:#06100a;border-radius:8px;box-shadow:0 10px 24px -12px #000;cursor:${timer ? "default" : "crosshair"};image-rendering:pixelated" ${timer || !G ? `role="img" aria-label="Generation ${gen}, ${G ? G.boards[gen].size : 0} cells alive"` : `tabindex="0" role="application" aria-label="The board, generation ${gen}, ${G.boards[gen].size} cells alive. Arrow keys move the marker; Enter or Space turns its cell on or off."`}></canvas>`;
   $("lifectl").innerHTML = `<div class="actions" style="gap:8px">
       <button class="btn ghost" data-do="back" aria-label="Back one generation">◂</button>
       <button class="btn" data-do="${timer ? "pause" : "play"}">${timer ? "Pause" : gen >= (G ? G.boards.length - 1 : 0) ? "Play again" : "Play"}</button>
@@ -610,12 +611,37 @@ function render() {
     cx.fillStyle = "#9ff0b4";
     for (const [x, y] of G.boards[gen].values()) { const sx = x - v.x0, sy = y - v.y0; if (sx >= 0 && sy >= 0 && sx < v.w && sy < v.h) cx.fillRect(sx * px + 0.5, sy * px + 0.5, px - 1, px - 1); }
   }
-  cv.addEventListener("click", (e) => {
-    if (timer || !G) return;
-    const r = cv.getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width) * v.w) + v.x0, y = Math.floor(((e.clientY - r.top) / r.height) * v.h) + v.y0;
+  const flip = (x, y) => {
     drawn = new Map(G.boards[gen]); const k = key(x, y); drawn.has(k) ? drawn.delete(k) : drawn.set(k, [x, y]);
     G = { ...runLife(drawn, opts.generations, opts.rule), by: "drawn", logged: false }; gen = 0; render();
+  };
+  cv.addEventListener("click", (e) => {
+    if (timer || !G) return;
+    keys = false;
+    const r = cv.getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width) * v.w) + v.x0, y = Math.floor(((e.clientY - r.top) / r.height) * v.h) + v.y0;
+    flip(x, y);
   });
+  /* the same under a keyboard: a marker on one cell, moved by the arrows, Enter or Space turning that cell on or off */
+  if (G && !timer) {
+    if (mark) mark = [Math.min(Math.max(mark[0], v.x0), v.x0 + v.w - 1), Math.min(Math.max(mark[1], v.y0), v.y0 + v.h - 1)];
+    if (keys && mark) {
+      cx.strokeStyle = "#ffd34d"; cx.lineWidth = Math.max(2, px / 4);
+      cx.strokeRect((mark[0] - v.x0) * px + 1, (mark[1] - v.y0) * px + 1, px - 2, px - 2);
+      cv.focus({ preventScroll: true }); // the board is drawn anew on every change: the keys stay with it
+    }
+    cv.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], tap = e.key === "Enter" || e.key === " ";
+      if (!(step || tap) || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      const first = !mark || !keys;
+      if (!mark) mark = [v.x0 + Math.floor(v.w / 2), v.y0 + Math.floor(v.h / 2)];
+      else if (step && !first) mark = [mark[0] + step[0], mark[1] + step[1]];
+      keys = true;
+      if (tap && !first) flip(...mark); else render();
+    });
+    /* drawing the board anew takes the old one away, which blurs it: wait and see whether the keys really left */
+    cv.addEventListener("blur", () => setTimeout(() => { if (keys && (document.activeElement || {}).id !== "life") { keys = false; render(); } }, 0));
+  }
   const ended = G && gen === G.boards.length - 1;
   frame.status(!G ? "" : timer ? `Generation ${gen}` : ended ? `<b>${esc(FATE[G.fate])}</b>${G.period ? `, every ${G.period} generation${G.period > 1 ? "s" : ""}` : ""}, at generation ${gen}.` : `Generation ${gen}. ${gen === 0 ? "Tap cells to change the first board, then play." : ""}`);
   frame.actions("");

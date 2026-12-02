@@ -35,6 +35,35 @@ Finding 16, on the owner's word the same day ("take them out please"):
 - The em dashes inside those worlds' own telling (their scenes and beats)
   were not asked about and are as written.
 
+## The keyboard, findings 3 and 4
+
+On the owner's word of 2026-12-02: "Yes, do the keyboard ones."
+
+| # | Finding | What changed | Checked by keys alone |
+|---|---|---|---|
+| 4 | Lantern Fair and Map Maker can't be played by keyboard | The board every tile game shares takes focus and shows a marker: arrows move it a square (a quarter of one with Shift, for a place inside a tile), Enter or Space taps where it stands, plus and minus zoom, and the view follows it | A whole turn of Lantern Fair: a tile laid, a piece set on it, North's reply, the turn back. Ground painted in Map Maker |
+| 4 | Life's canvas is click-only | Paused, the board takes focus: arrows move a marker a cell, Enter or Space turns it on or off, and the keys stay with the board as it is drawn anew | 77 cells to 78 to 79, focus kept |
+| 3 | The lid toys are mouse-only | A toy that takes a tap takes Enter or Space. The cat grid moves a marker with the arrows instead | 19 of the 20 toys; the twentieth, the horoscope, is a field you type in and always was reachable |
+
+Three lids (Dominoes, Lantern Fair, Map Maker) have no toy to reach:
+finding 21, still open.
+
+What the keyboard check does not show:
+
+- It was Chromium driven by a script, not a person and not a screen reader.
+  The board says where the marker is ("square 2, 1") through a live
+  region; how that reads aloud was not heard.
+- Setting a piece in Lantern Fair means walking the marker onto the piece's
+  spot in quarter steps. It works, and it is slower than a tap.
+- One of three scripted turns of Lantern Fair did not finish: the script
+  only tried the four spots round the first tile, and that game's tile fit
+  none of them. The same would stop a mouse.
+
+One fault made on the way: Life's board is drawn anew on every change, and
+taking the old one away blurred it, which redrew it again and threw an
+error. Caught by the first keys-only run; the blur now waits to see whether
+the keys really left.
+
 ## Not done, and why
 
 - **6, small print on the lids.** Still failing on ten pairings (the Dice
@@ -65,5 +94,5 @@ Not checked: a real phone, a screen reader, and 200% zoom, as before.
 
 ## Still open
 
-3, 4 (keyboard), 6, 12, 15, 18, 19, 20, 21, 24, 25.
+6, 12, 15, 18, 19, 20, 21, 24, 25.
 Closed by the new front page on 2026-12-01: 11 and 23.
