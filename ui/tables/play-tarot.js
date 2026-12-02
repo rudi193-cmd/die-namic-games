@@ -26,12 +26,14 @@ function face(c) {
 }
 function tarotCard(d, i, shown) {
   const c = d.card;
-  const base = "width:112px;aspect-ratio:3/5;border-radius:9px;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:10px 8px;box-shadow:0 6px 14px -6px #000c;transition:transform .45s ease";
+  const wide = "min(112px, calc((100vw - 100px) / 3))"; // three abreast on the narrowest felt, never past it; the felt is the screen less its rail and gutters
+  const move = reduced ? "" : ";transition:transform .45s ease";
+  const base = `width:${wide};aspect-ratio:3/5;border-radius:9px;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:10px 8px;box-shadow:0 6px 14px -6px #000c${move}`;
   if (!shown) return `<div style="${base};background:repeating-linear-gradient(45deg,var(--lid) 0 6px,color-mix(in srgb,var(--lid) 50%,#f1d9a0) 6px 9px);border:4px solid #f1d9a0" aria-label="card ${i + 1}, face down"></div>`;
   const deck = frame.deckArt();
   if (deck) { // the fetched scans, named as the fetch names them: major-18, cups-13
     const key = c.major !== undefined ? `major-${String(c.major).padStart(2, "0")}` : `${c.suit.toLowerCase()}-${String(c.rank + 1).padStart(2, "0")}`;
-    return `<div class="pc img" style="--w:112px;width:112px;aspect-ratio:3/5;border-radius:6px;box-shadow:0 6px 14px -6px #000c;transition:transform .45s ease;${d.reversed ? "transform:rotate(180deg)" : ""}" role="img" aria-label="${esc(c.name)}${d.reversed ? ", reversed" : ""}">${artHTML(`decks/${deck.id}/${key}.${deck.ext}`, c.name)}</div>`;
+    return `<div class="pc img" style="--w:112px;width:${wide};aspect-ratio:3/5;border-radius:6px;box-shadow:0 6px 14px -6px #000c${move};${d.reversed ? "transform:rotate(180deg)" : ""}" role="img" aria-label="${esc(c.name)}${d.reversed ? ", reversed" : ""}">${artHTML(`decks/${deck.id}/${key}.${deck.ext}`, c.name)}</div>`;
   }
   const tint = c.suit ? SUIT_TINT[c.suit] : "#3a2a10";
   return `<div style="${base};background:#f8efd8;color:${tint};border:2px solid #d9c48f;${d.reversed ? "transform:rotate(180deg)" : ""}" role="img" aria-label="${esc(c.name)}${d.reversed ? ", reversed" : ""}">${face(c)}</div>`;
@@ -52,7 +54,7 @@ function render() {
   frame.status(spread.length ? (busy ? "Turning them over…" : `${spread.length} card${spread.length > 1 ? "s" : ""}, read left to right.`) : "Choose how many cards, then draw.");
   frame.stage(spread.length
     ? `<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:10px 0">${spread.map((d, i) => `<div style="display:grid;gap:8px;justify-items:center"><span class="count">${i + 1}</span>${tarotCard(d, i, i < shown)}<span class="count" style="min-height:1.2em">${i < shown ? (d.reversed ? "reversed" : "upright") : ""}</span></div>`).join("")}</div>`
-    : `<div style="display:flex;gap:10px;justify-content:center;padding:20px 0">${[0, 1, 2].map((i) => tarotCard({ card: DECK[0] }, i, false)).join("")}</div>`);
+    : `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px 0">${[0, 1, 2].map((i) => tarotCard({ card: DECK[0] }, i, false)).join("")}</div>`);
   frame.actions(`<div role="group" aria-label="How many cards" style="display:flex;gap:6px">${SIZES.map((n) => `<button class="toggle" style="border-color:var(--edge)" data-size="${n}" aria-pressed="${n === size}">${n}</button>`).join("")}</div>
     <button class="btn" data-do="draw" ${busy ? "disabled" : ""}>${spread.length ? "Draw again" : "Draw"} ${size}</button>`);
   const majors = spread.filter((d) => d.card.major !== undefined).length;

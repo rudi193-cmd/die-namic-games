@@ -173,8 +173,8 @@ function render() {
   const worldName = (WORLDS.find((w) => w.id === M.world) || {}).title || M.world;
   if (!document.getElementById("mm-wrap")) {
     frame.stage(`<div class="mm"><div class="mm-head"><div class="mm-modes" role="group" aria-label="what a tap does">${[["lay", "Lay"], ["ground", "Ground"], ["symbol", "Symbol"], ["lift", "Lift"], ["name", "Name"]].map(([k, l]) => `<button class="lf-kind" data-mode="${k}">${l}</button>`).join("")}</div>
-      <div class="mm-deal"><select id="mm-world" aria-label="which world">${WORLDS.map((w) => `<option value="${esc(w.id)}">${esc(w.title)}</option>`).join("")}</select><select id="mm-set" aria-label="the look">${Object.entries(SETS).map(([k, v]) => `<option value="${k}">looks like ${esc(v.name)}</option>`).join("")}</select></div>
-      <div class="mm-deal"><input id="mm-seed" aria-label="seed words" placeholder="seed words"><select id="mm-size" aria-label="how many tiles">${[16, 24, 36, 48].map((n) => `<option ${n === 24 ? "selected" : ""}>${n}</option>`).join("")}</select><button class="btn ghost" id="mm-deal">Deal</button></div></div>
+      <div class="mm-deal"><label class="lab">World<select id="mm-world">${WORLDS.map((w) => `<option value="${esc(w.id)}">${esc(w.title)}</option>`).join("")}</select></label><label class="lab">Look<select id="mm-set">${Object.entries(SETS).map(([k, v]) => `<option value="${k}">looks like ${esc(v.name)}</option>`).join("")}</select></label></div>
+      <div class="mm-deal"><label class="lab">Seed words<input id="mm-seed" placeholder="the lantern fair"></label><label class="lab">Tiles<select id="mm-size">${[16, 24, 36, 48].map((n) => `<option ${n === 24 ? "selected" : ""}>${n}</option>`).join("")}</select></label><button class="btn ghost" id="mm-deal">Deal</button></div></div>
       <div class="lf-wrap fb-wrap" id="mm-wrap"><svg id="mm-svg" class="fb-svg"></svg></div><div class="lf-bottom" id="mm-bottom"></div></div>`);
     board = new FairBoard(document.getElementById("mm-svg"), document.getElementById("mm-wrap"), tapBoard, { min: 640 });
     document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { mode = b.dataset.mode; spot = null; naming = null; render(); }));
@@ -238,6 +238,7 @@ style.textContent = `
 .mm > * { min-width: 0; }
 .mm-head { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 .mm-modes, .mm-deal, .mm-row, .mm-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mm-deal { align-items: end; gap: 8px; }
 .mm-deal input, .mm-deal select, .mm-name input { font: inherit; color: var(--chalk); background: #0006; border: 1px solid var(--edge); border-radius: 9px; padding: 9px 10px; min-height: 44px; }
 .mm-deal input { width: 11em; }
 .lf-wrap { height: min(58vh, 560px); min-height: 300px; }
@@ -262,7 +263,7 @@ style.textContent = `
 .lf-ask { font-weight: 700; text-align: center; }
 .mm-name { display: grid; gap: 10px; width: 100%; max-width: 480px; }
 .mm-name label { display: grid; gap: 6px; font-weight: 700; }
-.mm-chip { padding: 8px 12px; min-height: 40px; border-radius: 999px; border: 1px solid var(--go); color: var(--go); font-weight: 700; }
+.mm-chip { padding: 8px 12px; min-height: 44px; border-radius: 999px; border: 1px solid var(--go); color: var(--go); font-weight: 700; }
 .mm-json { margin: 0; max-height: 220px; overflow: auto; background: #00000055; border-radius: 8px; padding: 10px; font: 0.7rem/1.5 var(--mono); white-space: pre; }
 .lf-rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.85rem; color: var(--chalk-dim); }
 .lf-rules b { color: var(--chalk); }`;

@@ -47,6 +47,7 @@ body {
   display: grid; gap: 56px;
 }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
 
 /* the room: the picture, and the words on its shadowed wall */
@@ -137,7 +138,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .lid-foot { display: grid; gap: 2px; padding: 0 4px 2px; }
 .lid-title { font-family: var(--lid-font); font-weight: 400; font-size: clamp(0.95rem, 10.5cqi, 1.45rem); line-height: 1; text-align: left; letter-spacing: 0.01em; }
 .lid-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; align-items: center; font-size: 0.72rem; font-weight: 700; opacity: 0.85; white-space: nowrap; }
-.lid-open { font-weight: 800; font-size: 0.72rem; text-decoration: underline; text-underline-offset: 3px; }
+.lid-open { font-weight: 800; font-size: 0.72rem; text-decoration: underline; text-underline-offset: 3px; padding: 14px 10px; margin: -14px -10px; } /* 44px to tap, the lid as it was */
+.lid-title { padding-block: 12px; margin-block: -12px; }
 .sticker {
   position: absolute; top: -12px; right: -10px; z-index: 2; width: 74px; height: 74px; border-radius: 50%;
   background: var(--sticker); color: var(--sticker-ink); display: grid; place-content: center; text-align: center;
@@ -172,11 +174,11 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .phrase { font-family: var(--prose); font-size: 0.98rem; line-height: 1.35; text-align: center; padding: 0 6px; }
 .phrase i { opacity: 0.85; }
 .blank { display: inline-block; min-width: 4.5ch; border-bottom: 2px solid currentColor; text-align: center; font-weight: 700; }
-input.name { font: inherit; font-family: var(--ui); font-weight: 700; font-size: 0.9rem; width: 80%; padding: 5px 8px; border-radius: 6px; border: 2px solid #0003; background: #fffaf0; color: #222; text-align: center; }
+input.name { font: inherit; font-family: var(--ui); font-weight: 700; font-size: 0.9rem; width: 80%; min-height: 44px; padding: 5px 8px; border-radius: 6px; border: 2px solid #0003; background: #fffaf0; color: #222; text-align: center; }
 
 /* inside the box */
 dialog {
-  border: 0; padding: 0; border-radius: 10px; width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+  border: 0; padding: 0; border-radius: 10px; width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
   background: var(--paper); color: var(--paper-ink); box-shadow: 0 30px 60px -20px #000;
 }
 dialog::backdrop { background: #08141399; }
@@ -269,7 +271,7 @@ const DOORS = [
 ];
 const BACK = { id: "back", name: "At the back of the cupboard", line: "Boards, puzzles and words, for one or two." };
 const LIDS = {
-  "the-table":         { shelf: "table",  name: "The Table",      lid: "#c8442f", ink: "#fff3e2", art: "#00000022", keeps: "five worlds", start: true },
+  "the-table":         { shelf: "table",  name: "The Table",      lid: "#c8442f", ink: "#fff3e2", art: "#00000022", start: true },
   "game-master":       { shelf: "table",  name: "Story",          lid: "#3c4f9e", ink: "#f2f0ff", art: "#ffffff1a" },
   "map-maker":         { shelf: "table",  name: "Map Maker",      lid: "#3b2f5c", ink: "#fff3c4", art: "#ffffff12", keeps: "saves a file" },
   "oracle-text":       { shelf: "table",  name: "Oracle",         lid: "#5b2a6e", ink: "#f7e9ff", art: "#ffffff14" },
@@ -352,7 +354,7 @@ const TOYS = {
     const lines = ["Something you set down weeks ago is ready to be picked up.", "Say the second thing you thought of, not the first.", "A small door opens. Walk through it before noon.", "Someone is saving you a seat. Find out who.", "Count your keys. One of them is new.", "Leave one thing unfinished on purpose.", "The answer is in the last page you read."];
     const signs = ["the Lantern", "the Bridge", "the Gear", "the Goat", "the Cup", "the Napkin", "the River"];
     const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-    el.innerHTML = `<div class="toy stack" style="cursor:default"><input class="name" id="horo-name" aria-label="Your name" placeholder="your name" value="Ana"><div class="cap" id="horo-sign"></div><div class="phrase" id="horo-line"></div></div><span class="hint">same name, same day, same reading</span>`;
+    el.innerHTML = `<div class="toy stack" style="cursor:default"><label class="cap" for="horo-name">Your name</label><input class="name" id="horo-name" placeholder="your name" value="Ana"><div class="cap" id="horo-sign"></div><div class="phrase" id="horo-line"></div></div><span class="hint">same name, same day, same reading</span>`;
     const draw = () => { const n = el.querySelector("input").value.trim() || "?", h = hash(n.toLowerCase() + today); el.querySelector("#horo-sign").textContent = `${n}, under ${signs[h % signs.length]}`; el.querySelector("#horo-line").textContent = lines[(h >>> 4) % lines.length]; };
     el.querySelector("input").addEventListener("input", draw); draw();
   },
@@ -548,10 +550,11 @@ $("doors").innerHTML = DOORS.map((d) => `<a href="#${d.id}">${esc(d.name)} <smal
 
 function lid(g) {
   const L = LIDS[g.id] || { shelf: "back", name: g.title, lid: "#555", ink: "#fff", art: "#0002" };
-  const keeps = L.keeps || (/writes nothing/.test(g.notes) ? "saves nothing" : "saves every move");
+  const worlds = `${DATA.worlds.length} world${DATA.worlds.length === 1 ? "" : "s"}`; // counted, never typed in
+  const keeps = g.id === "the-table" ? worlds : L.keeps || (/writes nothing/.test(g.notes) ? "saves nothing" : "saves every move");
   const [n, unit] = g.checked ? [g.checked.split(" ")[0], g.checked.split(" ")[1]] : [];
   return `<article class="box" style="--lid:${L.lid};--ink:${L.ink};--art:${L.art}">
-      ${L.start ? `<div class="sticker">start<b>here</b>5 worlds</div>` : ""}${g.checked ? `<div class="sticker" title="Checked against game-lab's rules on ${esc(g.checked)}">checked<b>${esc(n)}</b>${esc(unit)}</div>` : ""}
+      ${L.start ? `<div class="sticker">start<b>here</b>${worlds}</div>` : ""}${g.checked ? `<div class="sticker" title="Checked against game-lab's rules on ${esc(g.checked)}">checked<b>${esc(n)}</b>${esc(unit)}</div>` : ""}
       <div class="maker">Die·Namic</div>
       <div class="art" data-toy="${esc(g.id)}"></div>
       <div class="lid-foot">

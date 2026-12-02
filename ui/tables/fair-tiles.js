@@ -277,7 +277,7 @@ function onBoard(t, ax, ay) {
 .fb-wrap { position: relative; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 100% at 50% 30%, #1c1a2e, #0d0c16); box-shadow: inset 0 0 30px #000a; }
 .fb-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .fb-tools { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
-.fb-tools button { width: 40px; height: 40px; border-radius: 10px; background: #0008; color: var(--chalk); font-size: 1.2rem; font-weight: 800; border: 1px solid #ffffff30; }`;
+.fb-tools button { width: 44px; height: 44px; border-radius: 10px; background: #0008; color: var(--chalk); font-size: 1.2rem; font-weight: 800; border: 1px solid #ffffff30; }`;
   document.head.append(s);
 }
 
