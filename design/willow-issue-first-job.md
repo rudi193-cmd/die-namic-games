@@ -3,7 +3,7 @@
 Written up on 2026-12-02 for the maintainer to file, from what willow #406
 showed. Laid out as willow's "Something is wrong" form asks.
 
-**Title:** `first` runs for over half an hour on a pull request that adds an add-on, longer than every job it is meant to come before
+**Title:** `first` runs for 36 minutes on a pull request that adds an add-on, longer than every job it is meant to come before
 
 ## Which part
 
@@ -17,7 +17,7 @@ last job standing:
 ```text
 commit   first                                     the slowest other job
 d89ac46  cancelled after 35 min (by the next push)  tests (3.14), about 32 min
-d16b264  still running at 33 min                    tests (3.14), 31 min, passed
+d16b264  passed after 36 min                        tests (3.14), 31 min, passed
 ```
 
 On the pull requests before it, `first` took what its comment promises:
@@ -82,9 +82,9 @@ Three ways, none of them tried:
 
 ## What isn't known
 
-- How long `first` would have run on #406 if left: its first run was
-  cancelled at 35 minutes and its second had not finished when this was
-  written.
+- How long `first` would have run on #406's first commit if left: it was
+  cancelled at 35 minutes. On the second it ran 36 minutes and passed, five
+  minutes after the last of the other jobs.
 - Whether an add-on pull request before #406 showed this. The four timings
   above are the last four that completed; what each of them changed wasn't
   looked at.
