@@ -1,7 +1,7 @@
 {
   "_what": "Die-Namic plays with willow's kernel and add-ons where they live, in willow. This pins them: the commit, and each file the box runs at that commit by its SHA-256. box/willow_pin.py finds a willow checkout and refuses one whose files differ.",
   "willow": "https://github.com/willow-memory/Willow",
-  "commit": "e118af874f45e23e351f4727370b9644fc12e730",
+  "commit": "a6522a481d52bd5da60c28a8c6bd66da7b2fb42d",
   "add_ons": [
     "all-passages",
     "backup",
@@ -138,7 +138,7 @@
     "adapters/stdlib/verse/verse.py": "0d62877a94328bab7028c1f834088a17c1d70ce5ccbf80ba4500ed09a16439a8",
     "adapters/stdlib/what-changed/README.md": "a3390ebca1ca4c829731b1accd75f52d1e368f66d6abfccf1b31b01406a74e5c",
     "adapters/stdlib/what-changed/what_changed.py": "2b0fdd8c7c386352a2b403ec818ca77f8973b021ecbd6a95b3e20f4c4375cb94",
-    "kernel.py": "5eeb6379c1d6cd9ba743f7691ccc225bf6788d1c1208214020e48497bc01b010",
+    "kernel.py": "340bd0456ac2d9e76fec4f9a52d1968f0a2876a676b2f95cc4dea4a5344826db",
     "adapters/stdlib/batch-ask/README.md": "78f1b939dbc19be106a4203d9db5019e746b386a253a0a62a511b0b0858e0f6e",
     "adapters/stdlib/batch-ask/scan.py": "13c48568011c7792fb9502b31333d32b43913d781a4cae20d41c5bc13ec0a176",
     "adapters/stdlib/index-cache/README.md": "6673d802ceccc814d2f73a866057587d829d50bde9d08c0ce0055b8bce8ce599",
@@ -147,8 +147,8 @@
     "adapters/stdlib/pile-rank/pile_rank.py": "3fe92c970b839fc5396a6f196433cf7793871354c748215d017abf02b82e34a4",
     "adapters/stdlib/pile-store/README.md": "b0e09ddd989aecf8bf851e89a64439981f1bdc931a80f2e3ec79e021cfd43dfa",
     "adapters/stdlib/pile-store/pile_store.py": "b349f7bf7e906529aa0e5eec34806b9822ef09bd11e7d68c0b67ec2965cf098f",
-    "adapters/stdlib/todo/README.md": "051e37ce0904f2c1dc79ccc7ab32703262fb6700c84d768fa9519b6c02cafdb1",
-    "adapters/stdlib/todo/todo.py": "1ae6976825829b5c3f13db5f0b4c599bfe06115acf70fe06f408221c961aee88",
+    "adapters/stdlib/todo/README.md": "ddc88177110ed57c64a2d1bee5390ff53fea24bf96634512abc782cca4e60cb4",
+    "adapters/stdlib/todo/todo.py": "a873476219165f0921aade96b18c258d2a5a3e25a93cca4b9c0d120108d9949a",
     "adapters/stdlib/contradictions/README.md": "792338609c897e728fe004f15bcbe09fff683b92d9585a32a12d8205a74569ba",
     "adapters/stdlib/contradictions/contradictions.py": "7354c0464b9ee03ad2326fa0462a3d7b5c1517147815b469ad71e83fc90ff0b4",
     "adapters/stdlib/dice-tower/README.md": "727bbb27b27111e5a52b2f8607658ad06583d75e782e211baceb5fa35d4b7ff4",
