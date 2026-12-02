@@ -378,9 +378,12 @@ Eighteen are closed. What is still open of it, and what each waits on:
 
 All but 12 wait on one thing: the front page being made again against the
 owner's own table ([boxes/looks/my-table.md](boxes/looks/my-table.md)),
-which the front page of 2026-12-01 was written without. That page keeps a
-notebook of names in the browser, and the table's own rule is that the
-record keeps seats, never who sat in them: the notebook is the table's box
+which the front page of 2026-12-01 was written without. That page keeps
+its notebook in the browser. On 2026-12-02 the owner said nicknames and
+initials are fine there, since anyone at the table knows who they are, and
+the page now asks for those. The table's sealed rule still reads "never who
+sat in them" (`box/binder/house-rules.md`, Sitting down), and its wording is
+the owner's. What is left is where it is kept: the notebook is the table's box
 at home ([box/family-night.md](box/family-night.md)), with
 [design/house-rules.md](design/house-rules.md) for how the family plays.
 

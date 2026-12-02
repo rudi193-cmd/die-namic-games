@@ -624,8 +624,8 @@ function openBox(id) {
   $("inside").showModal();
 }
 /* ---------- the notebook ----------
-   Who is at the table, and who keeps score tonight (DESIGN.md, Settled). Kept
-   in this browser only. TODO: the play pages don't read it yet; the open
+   Who is at the table, by nickname or initials, and who keeps score tonight
+   (DESIGN.md, Settled). Kept in this browser only. TODO: the play pages don't read it yet; the open
    notebook says so. */
 const NB_KEY = "dn-notebook";
 const nbRead = () => { try { const v = JSON.parse(localStorage.getItem(NB_KEY) || "{}"); return { names: Array.isArray(v.names) ? v.names.filter((n) => typeof n === "string").slice(0, 12) : [], keeper: typeof v.keeper === "string" ? v.keeper : "" }; } catch (e) { return { names: [], keeper: "" }; } };
@@ -649,7 +649,7 @@ function nbDraw(say) {
     <div class="nb-head"><h3 id="nb-title">The notebook</h3><button class="close" data-nb-close aria-label="Close the notebook">×</button></div>
     <h4>At the table</h4>
     ${who}
-    <form class="nb-add" id="nb-add"><label for="nb-name">A name</label><input id="nb-name" maxlength="24" autocomplete="off"><button class="nb-btn" type="submit">Write it in</button></form>
+    <form class="nb-add" id="nb-add"><label for="nb-name">A nickname or initials</label><input id="nb-name" maxlength="16" autocomplete="off"><button class="nb-btn" type="submit">Write it in</button></form>
     <p class="quiet" id="nb-say" role="status">${esc(say || "")}</p>
     <h4 id="nb-keep-h">Who keeps score tonight</h4>
     ${keep}
@@ -662,7 +662,7 @@ $("notebook").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("nb-name").value.trim().replace(/\s+/g, " ");
   let say = "";
-  if (!name) say = "Write a name first.";
+  if (!name) say = "Write a nickname or initials first.";
   else if (nb.names.some((n) => n.toLowerCase() === name.toLowerCase())) say = `${name} is already written in.`;
   else if (nb.names.length >= 12) say = "Twelve is a full table.";
   else { nb.names.push(name); nbWrite(); }

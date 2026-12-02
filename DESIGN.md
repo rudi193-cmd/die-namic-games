@@ -28,6 +28,8 @@ decided until he says so. Each line is marked:
 - [built] The notebook sits on the table's edge and opens: who is at the
   table, and who keeps score tonight. Kept in the browser. The play pages do
   not read it yet, and the open notebook says so.
+- [said] The notebook takes nicknames and initials, not full names: "Anyone
+  sitting at the table would remember who those people were." (2026-12-02)
 - [read] Still an agent's choices on the front page, to be corrected: the
   line "What's coming off the shelf tonight?", the four typefaces (unchanged
   from before), each door's one-line description, and the "still to be made"
