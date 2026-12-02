@@ -216,7 +216,7 @@ def test_open_opens_the_story_world_names_and_only_one_of_the_box(tmp_path):
         got = py(HERE / "open_table.py", "open", "--table", tmp_path / f"t{n}", "--key", tmp_path / f"k{n}", "--world", world, *NOW)  # fmt: skip
         assert got.returncode == 42, got.stderr
         assert (
-            "Ironworks — Last Pour" in got.stdout
+            "Ironworks: Last Pour" in got.stdout
             and "The Lantern Fair" not in got.stdout
         )
     for n, world in enumerate(

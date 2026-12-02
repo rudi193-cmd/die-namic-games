@@ -291,7 +291,7 @@ class TestLegacyOptOut(unittest.TestCase):
         _drive_story(s)
         self.assertEqual(
             s.result().summary,
-            "Hasbeen — Late Shift: 2 beat(s) resolved (1 strong, 1 weak, 0 miss); "
+            "Hasbeen: Late Shift: 2 beat(s) resolved (1 strong, 1 weak, 0 miss); "
             "1 decision(s) sealed [s1::b3 SEALED by Rudi]. The night held together.")
         self.assertEqual(s.last_roll["generator_id"], "random/global")
 

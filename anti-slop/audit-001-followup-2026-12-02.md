@@ -25,16 +25,18 @@ rebuilt and loaded in headless Chromium at 375 and 1280 wide.
 | 22 | The Table's Offers selects unstyled | Dressed as Map Maker's are, one class for both | browser grey, 19px | the page's own, 44px |
 | 26 | The box dialog uses `100vh` | `100dvh` | | |
 
-Of finding 16, the one mark that was the page's own, the empty tally in
-Dominoes, is now a middle dot.
+Finding 16, on the owner's word the same day ("take them out please"):
+
+- The three world titles now read "Aetheris: The Waking Tide", "Hasbeen:
+  Late Shift" and "Ironworks: Last Pour", in `box/worlds/` and
+  `the-table/worlds/`, and in the three tests that name them.
+- The one mark that was the page's own, the empty tally in Dominoes, is a
+  middle dot.
+- The em dashes inside those worlds' own telling (their scenes and beats)
+  were not asked about and are as written.
 
 ## Not done, and why
 
-- **16, the three world titles.** "Aetheris — The Waking Tide", "Hasbeen —
-  Late Shift" and "Ironworks — Last Pour" are the owner's writing, kept in
-  six world files and held by three tests. "Discard the em dashes" could
-  mean take them out of those titles, or drop the finding. Asked; not
-  changed.
 - **6, small print on the lids.** Still failing on ten pairings (the Dice
   lid 2.76, the Quiz lid 2.98). Not in the twelve; it waits on the front
   page being redone.
@@ -52,6 +54,10 @@ screen instead.
   no control under 44px, no field without a visible label, no text under
   4.5:1 outside finding 6.
 - Die-Namic's own tests: 368 pass, 1 skipped.
+- the-table's `tests/test_stream.py`, one of the three tests changed, could
+  not be run here: it needs a willow-bot checkout the session doesn't have,
+  and failed to load before the change too. Its one changed line is the
+  title, as the world file now has it.
 - What is served: no secret, no personal number, and no outside address but
   the fonts and the links to willow's cards.
 
@@ -59,5 +65,5 @@ Not checked: a real phone, a screen reader, and 200% zoom, as before.
 
 ## Still open
 
-3, 4 (keyboard), 6, 12, 15, 16 (the titles), 18, 19, 20, 21, 24, 25.
+3, 4 (keyboard), 6, 12, 15, 18, 19, 20, 21, 24, 25.
 Closed by the new front page on 2026-12-01: 11 and 23.
