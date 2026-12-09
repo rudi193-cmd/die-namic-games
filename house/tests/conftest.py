@@ -1,5 +1,5 @@
 """A table's shelf made up here from the repository's own stories, worlds and
-rules (every name in them is a character), laid out as the house reads it,
+rules (every name in them is a character), laid by box/lay_shelf.py,
 and the keeper's install from it by osier's runtime. OSIER names osier's git
 (house_check sets it)."""
 
@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
 import sys
 import threading
@@ -33,16 +32,9 @@ def rt(*argv, cwd=None) -> subprocess.CompletedProcess:
 
 
 def lay_shelf(out: Path) -> Path:
-    """The shelf as the house reads it: stories/, worlds/ and rules/."""
-    (out / "stories").mkdir(parents=True)
-    (out / "worlds").mkdir()
-    (out / "rules").mkdir()
-    for p in (REPO / "box" / "stories").glob("*.md"):
-        shutil.copy(p, out / "stories" / p.name)
-    for p in (REPO / "box" / "worlds").glob("*.json"):
-        shutil.copy(p, out / "worlds" / p.name)
-    for p in (REPO / "games").glob("play-*/README.md"):
-        shutil.copy(p, out / "rules" / f"{p.parent.name}.md")
+    """The shelf as the house reads it, laid by the repository's own box/lay_shelf.py."""
+    got = run(REPO / "box" / "lay_shelf.py", "--to", out)
+    assert got.returncode == 0, got.stderr
     return out
 
 

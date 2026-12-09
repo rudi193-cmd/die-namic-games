@@ -21,8 +21,10 @@ What is the shelf's own:
 
 1. **The archive is the whole shelf.** Three folders: `stories/` (markdown,
    as `box/stories`), `worlds/` (JSON, as `box/worlds`) and `rules/` (a
-   game's README, as `games/play-*/README.md`). Nothing is copied by hand:
-   the box mirrors what the folders hold.
+   game's README, as `games/play-*/README.md`), laid by
+   [box/lay_shelf.py](../box/lay_shelf.py), from a played table when
+   `--table` names one so the stories a family wrote are on it; the box
+   mirrors what the folders hold.
 2. **The interview is the night's, and the narrator is the game master.**
    The follow-up asks what the table made true and who was there as a
    character; it never names a player. The seats are the story's
@@ -35,6 +37,7 @@ What is the shelf's own:
     export WILLOW=~/github/Willow OSIER=~/github/osier
 
     # lay the shelf: stories/, worlds/ and rules/ in a folder you keep
+    python box/lay_shelf.py --to ~/shelf --table ~/.die-namic/table
     python $WILLOW/adapters/stdlib/share/share.py id --to ~/shelf-id
     python $OSIER/addons.py policy --to ~/shelf-policy.json --id ~/shelf-id \
         --org "Die-Namic" --base house/shelf.json
@@ -50,8 +53,6 @@ What is the shelf's own:
 
 ## Not yet
 
-- **No tool lays the shelf.** The three folders are laid by hand, or by the
-  test's own copy; whether `box/play.py` should write them is open.
 - **The osier pin is moved by hand**, after `house_check.py` passes on the
   new commit.
 - **Decks, maps and the pages.** `decks/`, `map-symbols/` and `ui/` are not
