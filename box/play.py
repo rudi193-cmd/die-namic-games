@@ -23,6 +23,10 @@ is no flag that answers for the GM, and nothing here answers on its own.
 Closing it while a call waits leaves the call waiting; running it again
 asks again.
 
+If the keeper has a `shelf/` beside the table (box/lay_shelf.py makes it), a
+night or a story written brings it up to date, for the osier house that reads
+it; one who has none is not given one.
+
 The end of the night asks for anything to remember. A line written goes into
 the binder, in the GM's own words, under sessions/ by the date, where the
 recap reads the GM's notes. Then "That's our night?": a yes hands in the
@@ -1120,6 +1124,21 @@ def latest_night(table: Path) -> str:
     return ends[-1]["ts"][:10] if ends else ""
 
 
+def shelf_up(table: Path) -> None:
+    """Bring the shelf current, when the keeper has one: a `shelf/` beside the
+    table (made once with box/lay_shelf.py). What was written tonight comes
+    in on it, for the osier house that reads it. Nothing is made for a keeper
+    who has no shelf, and a shelf that can't be laid never stops the night."""
+    shelf = table.parent / "shelf"
+    if not shelf.is_dir():
+        return
+    done = run(HERE / "lay_shelf.py", "--to", shelf, "--table", table)
+    if done.returncode == 0:
+        print("Your shelf is up to date.")
+    else:
+        print("Your shelf wasn't brought up to date: " + (done.stderr or done.stdout).strip())  # fmt: skip
+
+
 def main(argv: list[str]) -> int:
     if argv:
         print(__doc__.split("\n\n")[1], file=sys.stderr)
@@ -1138,9 +1157,13 @@ def main(argv: list[str]) -> int:
         if picked == "write":
             import write
 
-            return write.compose(table, now)
+            done = write.compose(table, now)
+            shelf_up(table)
+            return done
         try:
-            return night(table, picked[0], picked[1], now)
+            done = night(table, picked[0], picked[1], now)
+            shelf_up(table)
+            return done
         except Pause:
             print("\nPaused. Nobody needs to say why. Run this again when you're ready.")  # fmt: skip
             return kernel.ESCALATE

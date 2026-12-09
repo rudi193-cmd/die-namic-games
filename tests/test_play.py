@@ -214,3 +214,17 @@ def test_with_no_page_of_lines_nothing_changes(home):
         and "🌫" not in out
         and "Tamsin climbs to the dark stall's hook." in out
     )
+
+
+def test_a_keeper_with_no_shelf_is_given_none(home):
+    got = play(home, "\n")
+    assert "Your shelf" not in got.stdout and not (home / "shelf").exists()
+
+
+def test_a_keeper_with_a_shelf_has_it_brought_up_to_date(home):
+    (home / "shelf").mkdir()
+    (home / "table" / "stories" / "the-hollow-bell.md").write_text("# The Hollow Bell\n")  # fmt: skip
+    got = play(home, "\n")
+    assert "Your shelf is up to date." in got.stdout, got.stdout + got.stderr
+    assert (home / "shelf" / "stories" / "the-hollow-bell.md").is_file()
+    assert (home / "shelf" / "rules" / "play-checkers.md").is_file()

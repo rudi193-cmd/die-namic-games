@@ -47,7 +47,7 @@ def keeper(tmp_path):
     got = run(OSIER / "addons.py", "policy", "--to", pol, "--id", tmp_path / "registrar",
               "--org", "Die-Namic", "--base", HERE / "shelf.json")  # fmt: skip
     assert got.returncode == 0, got.stderr
-    box = tmp_path / "boxes" / "gm"
+    box = tmp_path / "installs" / "gm"
     box.parent.mkdir()
     got = rt("start", "--box", box, "--key", tmp_path / "gm.key", "--archive", shelf,
              "--policy", pol, "--registrar", key)  # fmt: skip
