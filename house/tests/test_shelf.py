@@ -53,6 +53,45 @@ def test_a_story_laid_on_the_shelf_comes_in_at_refresh(keeper):
     assert any("ferryman" in t.lower() for t in served(keeper, "ferryman bell"))
 
 
+def test_what_isnt_a_shelf_is_refused(keeper, tmp_path):
+    (tmp_path / "loose").mkdir()
+    got = rt("start", "--box", tmp_path / "b", "--key", tmp_path / "k", "--archive",
+             tmp_path / "loose", "--policy", keeper["pol"], "--registrar", keeper["key"])  # fmt: skip
+    assert got.returncode == 2
+    assert "isn't Die-Namic's archive: no stories in it" in got.stderr
+
+
+def test_ask_says_what_the_shelf_lacks_and_withholds_an_email(keeper):
+    (keeper["shelf"] / "binder" / "people" / "innkeeper.md").write_text(
+        "# Mags the innkeeper\n\nMags keeps the Lantern Inn. "
+        "Letters for her go to mags@example.com.\n"
+    )
+    assert rt("refresh", "--box", keeper["box"]).returncode == 0
+    got = rt("ask", "--box", keeper["box"], "Mags innkeeper zeppelin")
+    assert got.returncode == 0, got.stderr
+    doc = json.loads(got.stdout)
+    note = next(s for s in doc["served"] if "Lantern Inn" in s["text"])
+    assert note["lacks"] == ["zeppelin"]
+    assert "mags@example.com" not in note["text"] and doc["withheld"] == {"email": 1}
+
+
+def test_the_tables_lines_come_onto_the_shelf_and_are_kept(keeper):
+    """A table's lines and veils (pile/our-lines.md) are laid into binder/ with
+    the rest of its pile; on the shelf they are asked like any page, and the
+    keeper's own page is what lines-veils holds a part to."""
+    page = keeper["shelf"] / "binder" / "our-lines.md"
+    page.write_text("# Our lines\n\n## Lines\n\n- spiders\n\n## Veils\n\n- kissing\n")
+    assert rt("refresh", "--box", keeper["box"]).returncode == 0
+    assert any("spiders" in t for t in served(keeper, "lines veils spiders"))
+    got = rt("run", "--box", keeper["box"], "lines-veils", "--page", page, "touches",
+             "A spider drops from the beam.")  # fmt: skip
+    assert got.returncode == 0, got.stdout + got.stderr
+    assert "line  spiders: it doesn't happen" in got.stdout
+    got = rt("run", "--box", keeper["box"], "lines-veils", "--page", page, "touches",
+             "The lantern gutters out.")  # fmt: skip
+    assert got.returncode == 42 and "touches no line and no veil" in got.stdout
+
+
 def test_the_game_master_asks_the_question_for_the_night(keeper, server):
     box = keeper["box"]
     got = run(OSIER / "addons.py", "add", "local-model", "--box", box, "--policy",

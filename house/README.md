@@ -15,7 +15,17 @@ runtime code here**. The game side stays where it is (`box/`, `games/`,
 | [personas/game-master.md](personas/game-master.md) | the game master's voice, as a Willow persona card (new here, not taken from an app) |
 | [questions.txt](questions.txt) | the question for the night, memoir's format |
 | [osier.pin.json](osier.pin.json) | the osier this runs on, by commit |
-| [tests/](tests/) | a shelf made up from this repository's stories, worlds, rules and binder: mirrored, refreshed, asked, and a night's question |
+| [tests/](tests/) | a shelf made up from this repository's stories, worlds, rules and binder: mirrored, refreshed, asked (what it lacks said, an email withheld), a folder that isn't a shelf refused, the table's lines and veils kept, and a night's question |
+
+## The lines
+
+1. **One box per keeper.** The shelf, its box, record and key stay on the
+   keeper's own machine; nothing in it leaves (`local-model` included).
+2. **Every name is a character.** Nothing about the people at the table is
+   kept: the seats are the story's characters, in the record, the answers
+   and the night's questions.
+3. **Nothing is true at the table until the game master says so.** A
+   script or a model may suggest; only the game master's seal makes it so.
 
 What is the shelf's own:
 
@@ -63,9 +73,12 @@ What is the shelf's own:
   Known, not yet changed: the card says "You are the table's game master",
   which puts a model in the GM's chair when it may only suggest; its
   "every roll is honest" line is about records the shelf doesn't hold; it
-  never says to quote a rule's section and name the game; and the table's
-  lines and veils (`our-lines.md`, in the pile) aren't on the shelf for the
-  voice to honour. The fix is a shorter card, tried on the small model
-  itself, not a longer one.
+  and it never says to quote a rule's section and name the game. The fix
+  is a shorter card, tried on the small model itself, not a longer one.
+- **The voice is shown the table's lines only when they are near.** The
+  lines and veils are on the shelf (`binder/our-lines.md`, laid from the
+  table's pile) and `lines-veils` holds a part to them, but `suggest` shows
+  the model only the passages near the question: a line the question
+  doesn't touch isn't in front of it.
 - **Decks, maps and the pages.** `decks/`, `map-symbols/` and `ui/` are not
   on the shelf: only what a table reads or plays from is.

@@ -19,6 +19,11 @@
   "seals-waiting": "What waits on the game master's seal, read from the record with no row added.",
   "digest": "One page of what the box needs: seals waiting, answers gone stale.",
   "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "what-changed": "What's new, edited or gone on the shelf since the last check, as fingerprint rows: what refresh brought in, named.",
+  "duplicates": "What the shelf says twice, in two stories or two rules, and which is newer, so a correction is made once.",
+  "stale-answers": "An answer the game master sealed whose passage changed or went: a story rewritten shows which rulings it unsettles.",
+  "fixity": "The shelf's files hashed again now and then, the hashes on the record, so a story changed with no one's edit is caught.",
+  "format-rot": "Files in a format that may stop opening flagged while they can still be converted, so a shelf is read by the next keeper.",
   "backup": "The box and its record in one checked zip, never beside the key.",
   "restore-drill": "A backup restored into scratch and checked there, so the keeper knows it restores.",
   "three-two-one": "How many verified copies of the box exist and where, held to three copies on two kinds of storage, one away from home."
