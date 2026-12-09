@@ -1,7 +1,7 @@
 {
- "about": "What a table's shelf box runs: the whole shelf a family or a club keeps beside its games, the stories its night is played from, the worlds those stories are set in and the rules of every game on it, mirrored in at start and again at refresh; the game master's own voice, asking one question a night about what the table made true; and what lets a shelf outlast its keeper: a checked backup, a restore drill and three-two-one. Every name in it is a character, never a player. Nothing in it leaves the machine.",
+ "about": "What a table's shelf box runs: the whole shelf a family or a club keeps beside its games, the stories its night is played from, the worlds those stories are set in, the rules of every game on it and the game master's own binder, mirrored in at start and again at refresh; the game master's own voice, asking one question a night about what the table made true; and what lets a shelf outlast its keeper: a checked backup, a restore drill and three-two-one. Every name in it is a character, never a player. Nothing in it leaves the machine.",
  "base": {
-  "markdown": "Each story and each game's rules as the text it shows, with no word the file doesn't hold.",
+  "markdown": "Each story, each game's rules and each page of the game master's binder as the text it shows, with no word the file doesn't hold.",
   "json-paths": "Each world as dotted lines, a character's name, role and stats beside the key that holds them.",
   "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question at the table doesn't wait; start, refresh and ask use it.",
   "batch-ask": "Narrows which passages the kernel's rank looks at, from the kept index: ask loads it.",
@@ -37,7 +37,8 @@
    "needs": [
     "stories",
     "worlds",
-    "rules"
+    "rules",
+    "binder"
    ],
    "steps": [
     [
@@ -63,6 +64,14 @@
      "{archive}/rules",
      "--to",
      "{to}/rules"
+    ],
+    [
+     "markdown",
+     "mirror",
+     "--from",
+     "{archive}/binder",
+     "--to",
+     "{to}/binder"
     ]
    ]
   },

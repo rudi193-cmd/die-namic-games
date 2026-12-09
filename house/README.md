@@ -2,7 +2,7 @@
 
 A table's whole shelf as a Willow box on the keeper's own machine: the
 stories a night is played from, the worlds they are set in, and the rules of
-every game on the shelf, mirrored in at start and again at refresh; the game
+every game on the shelf and the game master's own binder, mirrored in at start and again at refresh; the game
 master's own voice, asking one question a night about what the table made
 true; and the keeping a shelf needs to outlast its keeper. It runs on
 [osier](https://github.com/rudi193-cmd/osier), by its pin; **there is no
@@ -15,13 +15,15 @@ runtime code here**. The game side stays where it is (`box/`, `games/`,
 | [personas/game-master.md](personas/game-master.md) | the game master's voice, as a Willow persona card (new here, not taken from an app) |
 | [questions.txt](questions.txt) | the question for the night, memoir's format |
 | [osier.pin.json](osier.pin.json) | the osier this runs on, by commit |
-| [tests/](tests/) | a shelf made up from this repository's stories, worlds and rules: mirrored, refreshed, asked, and a night's question |
+| [tests/](tests/) | a shelf made up from this repository's stories, worlds, rules and binder: mirrored, refreshed, asked, and a night's question |
 
 What is the shelf's own:
 
-1. **The archive is the whole shelf.** Three folders: `stories/` (markdown,
-   as `box/stories`), `worlds/` (JSON, as `box/worlds`) and `rules/` (a
-   game's README, as `games/play-*/README.md`), laid by
+1. **The archive is the whole shelf.** Four folders: `stories/` (markdown,
+   as `box/stories`), `worlds/` (JSON, as `box/worlds`), `rules/` (a
+   game's README, as `games/play-*/README.md`) and `binder/` (the GM's own
+   notes, folders kept: the table's `pile/`, with its lines and veils, or
+   `box/binder`), laid by
    [box/lay_shelf.py](../box/lay_shelf.py), from a played table when
    `--table` names one so the stories a family wrote are on it; the box
    mirrors what the folders hold.

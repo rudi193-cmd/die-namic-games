@@ -24,17 +24,23 @@ def test_the_house_is_signed_in_with_the_game_master(keeper):
     house = json.loads(keeper["pol"].read_text())["house"]
     card = (HERE / "personas" / "game-master.md").read_text()
     assert house["voice"]["text"] == card
-    assert house["mirror"]["needs"] == ["stories", "worlds", "rules"]
+    assert house["mirror"]["needs"] == ["stories", "worlds", "rules", "binder"]
     assert "never name a player" in house["interviewer"].lower()
     assert "nothing is true at the table until" in card.lower()
 
 
 def test_the_whole_shelf_comes_in(keeper):
     mirrored = keeper["box"].with_name("gm-files") / "shelf"
-    for part in ("stories", "worlds", "rules"):
+    for part in ("stories", "worlds", "rules", "binder"):
         assert any((mirrored / part).rglob("*.txt")), part
     assert any("lantern" in t.lower() for t in served(keeper, "lantern fair"))
     assert any("wasp" in t.lower() for t in served(keeper, "wasp nest cellar"))
+
+
+def test_the_game_masters_binder_is_asked_with_its_folders_kept(keeper):
+    mirrored = keeper["box"].with_name("gm-files") / "shelf" / "binder"
+    assert any((mirrored / "monsters").rglob("*.txt"))
+    assert any("hound" in t.lower() for t in served(keeper, "clockwork hound"))
 
 
 def test_a_story_laid_on_the_shelf_comes_in_at_refresh(keeper):
