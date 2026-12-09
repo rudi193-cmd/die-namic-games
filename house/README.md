@@ -55,5 +55,15 @@ What is the shelf's own:
 
 - **The osier pin is moved by hand**, after `house_check.py` passes on the
   new commit.
+- **The game master's card is a first draft, and too long for a small
+  model.** Reviewed 2026-12-09, left open on purpose: the keeper's work is
+  with very small models, where a long prompt costs more than it gives.
+  Known, not yet changed: the card says "You are the table's game master",
+  which puts a model in the GM's chair when it may only suggest; its
+  "every roll is honest" line is about records the shelf doesn't hold; it
+  never says to quote a rule's section and name the game; and the table's
+  lines and veils (`our-lines.md`, in the pile) aren't on the shelf for the
+  voice to honour. The fix is a shorter card, tried on the small model
+  itself, not a longer one.
 - **Decks, maps and the pages.** `decks/`, `map-symbols/` and `ui/` are not
   on the shelf: only what a table reads or plays from is.
