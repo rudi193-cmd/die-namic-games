@@ -25,6 +25,7 @@ and catgrid: put a safe-app-store checkout beside this one (or set
     python box/ask.py "what are the dog's stats"
     python games/play.py play-checkers --table DIR new
     python ui/build.py                       # lay the pages in ui/
+    WILLOW=... OSIER=... python $OSIER/house_check.py house   # the shelf as an osier house
 
 The story's fights roll on the `dice` library, as CI installs it; without it
 a fight can't start, and the fight tests say so. Before `pytest`:

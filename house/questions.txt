@@ -1,0 +1,11 @@
+# The game master's question for the night, for a table's own shelf: one a
+# line; a `then:` line is asked only after the question above it is answered.
+# The keeper may add more, by their keep. A night is weekly at most:
+every: 7 days
+What did the table make true tonight that wasn't true before?
+then: Who was there to see it, as a character?
+What did a roll change that nobody expected?
+What did you say no to, and what did the table do next?
+What was left hanging for next time?
+Who came into the story tonight, and who left it?
+What would the table want read back to them at the start of next night?

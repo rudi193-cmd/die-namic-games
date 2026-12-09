@@ -1,0 +1,58 @@
+# Die-Namic: the house
+
+A table's whole shelf as a Willow box on the keeper's own machine: the
+stories a night is played from, the worlds they are set in, and the rules of
+every game on the shelf, mirrored in at start and again at refresh; the game
+master's own voice, asking one question a night about what the table made
+true; and the keeping a shelf needs to outlast its keeper. It runs on
+[osier](https://github.com/rudi193-cmd/osier), by its pin; **there is no
+runtime code here**. The game side stays where it is (`box/`, `games/`,
+`ui/`); this folder is only the shape osier asks of a house.
+
+| File | What it is |
+|---|---|
+| [shelf.json](shelf.json) | the base the box runs, what the keeper may add, and the house: the mirror, the voice, the question's job, the questions |
+| [personas/game-master.md](personas/game-master.md) | the game master's voice, as a Willow persona card (new here, not taken from an app) |
+| [questions.txt](questions.txt) | the question for the night, memoir's format |
+| [osier.pin.json](osier.pin.json) | the osier this runs on, by commit |
+| [tests/](tests/) | a shelf made up from this repository's stories, worlds and rules: mirrored, refreshed, asked, and a night's question |
+
+What is the shelf's own:
+
+1. **The archive is the whole shelf.** Three folders: `stories/` (markdown,
+   as `box/stories`), `worlds/` (JSON, as `box/worlds`) and `rules/` (a
+   game's README, as `games/play-*/README.md`). Nothing is copied by hand:
+   the box mirrors what the folders hold.
+2. **The interview is the night's, and the narrator is the game master.**
+   The follow-up asks what the table made true and who was there as a
+   character; it never names a player. The seats are the story's
+   characters, as everywhere in Die-Namic.
+3. **Nothing is true until the game master says so.** The voice answers from
+   the shelf's lines only, and a model that suggests waits on the seal.
+
+## Running it
+
+    export WILLOW=~/github/Willow OSIER=~/github/osier
+
+    # lay the shelf: stories/, worlds/ and rules/ in a folder you keep
+    python $WILLOW/adapters/stdlib/share/share.py id --to ~/shelf-id
+    python $OSIER/addons.py policy --to ~/shelf-policy.json --id ~/shelf-id \
+        --org "Die-Namic" --base house/shelf.json
+    python $OSIER/runtime.py start --box ~/shelf-box/box --key ~/shelf-key/box.key \
+        --archive ~/shelf --policy ~/shelf-policy.json --registrar KEY
+    python $OSIER/runtime.py refresh --box ~/shelf-box/box    # after a new story
+    python $OSIER/runtime.py interview models --box ~/shelf-box/box --to ~/shelf/nights --may local
+    python $OSIER/runtime.py interview ask --box ~/shelf-box/box --to ~/shelf/nights
+
+## The check
+
+    WILLOW=~/github/Willow python $OSIER/house_check.py house
+
+## Not yet
+
+- **No tool lays the shelf.** The three folders are laid by hand, or by the
+  test's own copy; whether `box/play.py` should write them is open.
+- **The osier pin is moved by hand**, after `house_check.py` passes on the
+  new commit.
+- **Decks, maps and the pages.** `decks/`, `map-symbols/` and `ui/` are not
+  on the shelf: only what a table reads or plays from is.
