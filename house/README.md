@@ -75,6 +75,18 @@ What is the shelf's own:
   "every roll is honest" line is about records the shelf doesn't hold; it
   and it never says to quote a rule's section and name the game. The fix
   is a shorter card, tried on the small model itself, not a longer one.
+  Tried 2026-12-09, and not taken: two shorter cards against this one, on
+  Qwen2.5 0.5B, Coder 1.5B and 3B instruct, three shelf questions and
+  three follow-ups, the card sent as the system prompt with no
+  sentence-check. Neither was better. A set phrase for a gap ("say 'The
+  shelf doesn't say.'") leaked into the follow-up, which is the card and
+  the interviewer's job together: Coder 1.5B said it to all three, and to
+  a dice rule the shelf does hold. "Quote the line you use" had the 3B
+  quote the line and answer nothing. Every card let the models make up
+  what the stranger wants; only the old one had both the 1.5B and the 3B
+  answer the dice question right. A gap is better held by code than by the
+  card: `suggest` through a server holds an answer to its cited passages
+  with sentence-check, which this trial left out.
 - **The voice is shown the table's lines only when they are near.** The
   lines and veils are on the shelf (`binder/our-lines.md`, laid from the
   table's pile) and `lines-veils` holds a part to them, but `suggest` shows
