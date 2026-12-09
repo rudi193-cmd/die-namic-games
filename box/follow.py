@@ -51,6 +51,7 @@ import willow_pin
 
 sys.path.insert(0, str(HERE.parent / "ui"))
 import screen
+import verdict as verdict_of
 
 ROOT = willow_pin.root()
 SHARE = ROOT / "adapters" / "stdlib" / "share" / "share.py"
@@ -144,7 +145,7 @@ class Follower:
             return f"{pkg.name}: refused by share ({(got.stderr or got.stdout).strip()[:120]})"  # fmt: skip
         if first.startswith("already received"):  # the same package again: said once
             return f"{pkg.name}: {first}, at {tid}"
-        verdict = first.split()[-1]
+        verdict = verdict_of.of(first)
         why = [ln.strip() for ln in got.stdout.splitlines()[1:] if ln.startswith("  ") and verdict != "good"]  # fmt: skip
         tj = self.night / tid / "table.json"
         table = json.loads(tj.read_text(encoding="utf-8"))

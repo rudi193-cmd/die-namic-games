@@ -79,6 +79,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import verdict as verdict_of
 import willow_pin
 
 ROOT = willow_pin.root()
@@ -260,7 +261,8 @@ class Table:
     def receive(self, who: str, pkg: Path) -> str:
         got = self.w.run(SHARE, "receive", "--box", self.box(who), "--id", self.w.ident(who),
                          "--package", pkg, "--now", self.w.ts())  # fmt: skip
-        verdict = "good" if re.search(r"\bgood\b", got.stdout) else "not good"
+        first = got.stdout.strip().splitlines()[0] if got.stdout.strip() else ""
+        verdict = "good" if verdict_of.of(first) == "good" else "not good"
         if verdict != "good":
             self.w.wrong.append(
                 f"{who} received {pkg.name}: {got.stdout.strip()[:200]}"
