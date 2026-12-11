@@ -105,7 +105,7 @@ phone.textContent = "@media (max-width:900px){.side{display:contents}.felt{order
 document.head.append(phone);
 
 function caveScene(st, fx, done) {
-  const near = CAVE[st.you], h = hash(st.you), hue = 20 + (h % 50), seen = G.seen;
+  const near = [...CAVE[st.you]].sort((p, q) => AT[p - 1][0] - AT[q - 1][0]), h = hash(st.you), hue = 20 + (h % 50), seen = G.seen;
   const stal = [...Array(11)].map((_, k) => { const x = 20 + k * 58 + ((h >> k) & 15), len = 18 + ((h >> (k + 2)) & 31); return `<path d="M${x - 9} 0 L${x} ${len} L${x + 9} 0Z" fill="hsl(${hue},14%,${24 + (k % 3) * 4}%)"/>`; }).join("");
   const sense_ = sense(st).join(" "), smell = /smell/.test(sense_), draft = /draught/.test(sense_), bats = /hear bats/.test(sense_);
   const mouths = near.map((room, k) => {
