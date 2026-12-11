@@ -40,6 +40,8 @@ FIRST = {
     "play-quiz": (True, ["ask"]),
     "play-tarot": (True, ["draw"]),
     "play-ten-thousand": (True, ["new", "3", "--written"]),
+    "play-trail": (True, ["play"]),
+    "play-wumpus": (True, ["play"]),
     "verse": (True, []),
 }
 

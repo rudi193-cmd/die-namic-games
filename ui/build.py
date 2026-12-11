@@ -84,6 +84,8 @@ PAGES = {
     "play-dominoes": {"name": "Dominoes", "lid": "#1f5e3b", "ink": "#fbf6e8"},
     "play-catgrid": {"name": "Catgrid", "lid": "#c4577a", "ink": "#fff0f4"},
     "play-life": {"name": "Life", "lid": "#111a14", "ink": "#9ff0b4"},
+    "play-wumpus": {"name": "Wumpus", "lid": "#4a2c5e", "ink": "#ffe9a8"},
+    "play-trail": {"name": "The Trail", "lid": "#8a4b1f", "ink": "#fff1d6"},
 }
 
 

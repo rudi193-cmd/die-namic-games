@@ -260,7 +260,9 @@ class Table:
     def receive(self, who: str, pkg: Path) -> str:
         got = self.w.run(SHARE, "receive", "--box", self.box(who), "--id", self.w.ident(who),
                          "--package", pkg, "--now", self.w.ts())  # fmt: skip
-        verdict = "good" if re.search(r"\bgood\b", got.stdout) else "not good"
+        # share says whether a package holds; older shares said "good"
+        first = got.stdout.strip().splitlines()[0] if got.stdout.strip() else ""
+        verdict = "good" if re.search(r"\s(holds|good)$", first) else "not good"
         if verdict != "good":
             self.w.wrong.append(
                 f"{who} received {pkg.name}: {got.stdout.strip()[:200]}"
