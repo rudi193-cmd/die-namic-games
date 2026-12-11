@@ -1,7 +1,7 @@
 {
   "_what": "Die-Namic plays with willow's kernel and add-ons where they live, in willow. This pins them: the commit, and each file the box runs at that commit by its SHA-256. box/willow_pin.py finds a willow checkout and refuses one whose files differ.",
   "willow": "https://github.com/willow-memory/Willow",
-  "commit": "c2f811dbc2a56a52b1cfb4404ffc71d058de7371",
+  "commit": "7f0e5cf570b5f608d6cfdf86592b1184b3a693d4",
   "add_ons": [
     "all-passages",
     "backup",
@@ -189,8 +189,8 @@
     "adapters/stdlib/play-dominoes/play_dominoes.py": "cf34d6cdb2b9f5729b240a0b363f1c989630586f1ff38e3ea73af11ed782ed64",
     "adapters/stdlib/play-ten-thousand/README.md": "cb31f0579ca0b5971a6c2544a0b40ae21a0bd7da67275f2da663ce5d96e79bf9",
     "adapters/stdlib/play-ten-thousand/play_ten_thousand.py": "0ecdf95e3a263d251a522edee103665af9bf25b81b222fc98db73bd38186a9d3",
-    "adapters/stdlib/play-trail/README.md": "5a878dd4f389bbf58744a5a8dccc37bd612963270a743339bdb1db625ad13a6a",
-    "adapters/stdlib/play-trail/play_trail.py": "861e3e34e1315c9b6168dd89649fdc600886b4da6f56c99f2631fba90c779dd2",
+    "adapters/stdlib/play-trail/README.md": "80e48cf53d2a4f7b5d6bdd3346870624074dfe7fae40dfad9274872bcf10c5c2",
+    "adapters/stdlib/play-trail/play_trail.py": "98dcd9d2b5ed2e1ed6fad1b9cb8c7e0443cb2486574861d90ea118d587bba302",
     "adapters/stdlib/play-wumpus/README.md": "daa8e8964856efa368c1c6752a8547e1540c4e4325107b302844575c17ab7e1c",
     "adapters/stdlib/play-wumpus/play_wumpus.py": "2181f81af5db20e02178a8c70b3ae72f989d5d9424e6f517a3e48cd4d43a0e8c"
   }

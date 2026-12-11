@@ -49,26 +49,30 @@ function day(st, rng, told, pace, ration, travel) {
   if (st.food >= need) st.food -= need;
   else {
     st.food = 0; told.push("There is not enough to eat.");
-    if (rng.below(100) < 25) die(st, rng.pick(people), told, "starves");
+    if (rng.below(100) < 15) die(st, rng.pick(people), told, "starves");
   }
   const paceI = Object.keys(PACES).indexOf(pace), rationI = Object.keys(RATIONS).indexOf(ration);
   for (const p of alive(st)) {
     if (p.ill) {
-      if (st.medicine > 0) { st.medicine--; p.ill = false; told.push(`Medicine cures ${p.name}.`); }
+      if (st.medicine > 0) {
+        st.medicine--;
+        if (rng.below(100) < 80) { p.ill = false; told.push(`Medicine cures ${p.name}.`); }
+        else told.push(`Medicine doesn't take hold in ${p.name}.`);
+      }
       else {
         const r = rng.below(100);
-        if (r < 6 + 4 * (ration === "bare" ? 1 : 0)) die(st, p, told, "dies of the fever");
-        else if (r < 18) { p.ill = false; told.push(`${p.name} is well again.`); }
+        if (r < 5 + 4 * (ration === "bare" ? 1 : 0)) die(st, p, told, "dies of the fever");
+        else if (r < 20) { p.ill = false; told.push(`${p.name} is well again.`); }
       }
-    } else if (rng.below(1000) < 6 + 4 * paceI + 6 * rationI) { p.ill = true; told.push(`${p.name} falls ill.`); }
+    } else if (rng.below(1000) < 8 + 6 * paceI + 8 * rationI) { p.ill = true; told.push(`${p.name} falls ill.`); }
   }
   let miles = Math.floor(3 * Math.min(st.oxen, 5) * PACES[pace] / 10);
   if (travel) {
-    if (rng.below(100) < 2) {
+    if (rng.below(100) < 3) {
       if (st.parts > 0) { st.parts--; told.push("A wheel breaks; you fit a spare part."); }
       else { miles = 0; told.push("A wheel breaks and you've no spare; the day is lost."); }
     }
-    if (rng.below(100) < 1 && st.oxen > 0) { st.oxen--; told.push("An ox dies."); }
+    if (rng.below(200) < 2 && st.oxen > 0) { st.oxen--; told.push("An ox dies."); }
     if (rng.below(100) < 8) { miles = Math.floor(miles / 2); told.push("A storm slows the wagon."); }
     if (rng.below(200) < 1) { const lost = Math.floor(st.food / 5); st.food -= lost; told.push(`Thieves take ${lost} lb of food in the night.`); }
   }
@@ -107,9 +111,9 @@ function cross(st, rng, told, how) {
     if (st.cash < FERRY) throw new Error(`ferry: it costs ${money(FERRY)} and you have ${money(st.cash)}`);
     st.cash -= FERRY; told.push(`You pay ${money(FERRY)} and the ferry takes you across.`);
   } else if (rng.below(100) < Math.max(0, depth - 2) * 12) {
-    const lost = Math.floor(st.food / 3); st.food -= lost;
+    const lost = Math.floor(st.food / 2); st.food -= lost;
     told.push(`The wagon is swamped fording the river; ${lost} lb of food is lost.`);
-    if (rng.below(100) < 30) die(st, rng.pick(alive(st)), told, "is swept away and drowns");
+    if (rng.below(100) < 40) die(st, rng.pick(alive(st)), told, "is swept away and drowns");
   } else told.push("You ford the river safely.");
   st.river = null; st.next++;
   day(st, rng, told, "steady", "filling", false);
@@ -133,8 +137,8 @@ function hunt(st, rng, told) {
   const rounds = Math.min(st.ammo, 10);
   st.ammo -= rounds;
   day(st, rng, told, "steady", "filling", false);
-  if (rng.below(100) < 25) told.push(`You fire ${rounds} rounds and bring nothing back.`);
-  else { const meat = rounds * 12 + rng.below(60); st.food += meat; told.push(`You fire ${rounds} rounds and bring back ${meat} lb of meat.`); }
+  if (rng.below(100) < 30) told.push(`You fire ${rounds} rounds and bring nothing back.`);
+  else { const meat = rounds * 10 + rng.below(50); st.food += meat; told.push(`You fire ${rounds} rounds and bring back ${meat} lb of meat.`); }
 }
 function choose(word, table, move) {
   if (!(word in table)) throw new Error(`${move}: '${word}' isn't one of ${Object.keys(table).join(", ")}`);

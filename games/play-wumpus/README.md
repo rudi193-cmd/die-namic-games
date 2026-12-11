@@ -2,7 +2,7 @@
 
 Hunt the Wumpus in a cave of twenty rooms: pits, bats and a crooked arrow, the cave drawn from a seed and every move played again to check.
 
-A willow add-on, and it stays in willow: Die-Namic plays it there, pinned by its files' hashes ([../../willow.pin.json](../../willow.pin.json)). Its card, with everything it does and refuses: [play-wumpus in willow](https://github.com/willow-memory/Willow/tree/c2f811dbc2a56a52b1cfb4404ffc71d058de7371/adapters/stdlib/play-wumpus).
+A willow add-on, and it stays in willow: Die-Namic plays it there, pinned by its files' hashes ([../../willow.pin.json](../../willow.pin.json)). Its card, with everything it does and refuses: [play-wumpus in willow](https://github.com/willow-memory/Willow/tree/7f0e5cf570b5f608d6cfdf86592b1184b3a693d4/adapters/stdlib/play-wumpus).
 
 ## Playing it
 
