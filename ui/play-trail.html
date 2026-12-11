@@ -661,12 +661,17 @@ window.__trail = playTrail; // for checking against the add-on
 
 /* ---- the page ---- */
 const KIT = { oxen: 4, food: 900, ammo: 100, parts: 3, medicine: 3 };
+
+const phone = document.createElement("style"); // on a phone the log sits right under the table, not below the side panels
+phone.textContent = "@media (max-width:900px){.side{display:contents}.felt{order:-2}#p-log{order:-1}#p-log .log{max-height:34vh;overflow:auto}}";
+document.head.append(phone);
+const latestBox = (move, lines) => (lines.length ? `<div aria-live="polite" style="border:2px solid var(--go);border-radius:12px;padding:10px 14px;background:#0005"><div class="count">${esc(move)}</div>${lines.map((l) => `<div style="font-family:var(--prose)">${esc(l)}</div>`).join("")}</div>` : "");
 let seed = seedWords(), G = null, sheet = [], pace = "steady", ration = "filling", want = { ...KIT };
 
 function newTrip(text) {
   seed = text;
   const [st, rng] = start(seed);
-  G = { st, rng, moves: [] };
+  G = { st, rng, moves: [], last: null };
   want = { ...KIT };
   frame.log(`A trip west, seed “${esc(seed)}”. In the party: ${st.people.map((p) => esc(p.name)).join(", ")} (the leader first).`);
   render();
@@ -676,6 +681,7 @@ function move(text) {
   let told;
   try { told = act(G.st, G.rng, text); } catch (e) { return frame.refuse(e.message); }
   G.moves.push(text);
+  G.last = [text, G.st.status === "open" ? told.slice(0, -2) : told];
   frame.log(`<b>${esc(text)}</b><br>${told.slice(0, told.length && G.st.status === "open" ? -2 : told.length).map(esc).join("<br>") || "…"}`);
   if (G.st.status !== "open") {
     const left = alive(G.st).length;
@@ -711,6 +717,7 @@ function render() {
       <button class="btn ghost" data-do="rest">Rest three days</button>
       <button class="btn ghost" data-do="hunt" ${st.ammo ? "" : "disabled"}>Hunt</button></div>`;
   frame.stage(`
+    ${G.last ? latestBox(...G.last) : ""}
     <form id="seedform" class="actions" style="gap:8px" autocomplete="off">
       <label class="count" for="seed">Seed</label>
       <input id="seed" value="${esc(seed)}" spellcheck="false" style="${inp};font-family:var(--mono);width:14ch">

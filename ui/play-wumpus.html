@@ -577,11 +577,16 @@ window.__wumpus = playWumpus; // for checking against the add-on
 const AT = [[50, 4], [93.7, 35.8], [77, 87.2], [23, 87.2], [6.3, 35.8], [15.9, 38.9], [35.9, 30.6], [50, 14.1], [64.1, 30.6], [84.1, 38.9],
   [72.7, 57.4], [71.1, 79], [50, 73.9], [28.9, 79], [27.3, 57.4], [37.8, 54], [42.4, 39.6], [57.6, 39.6], [62.2, 54], [50, 62.9]];
 let seed = seedWords(), G = null, sheet = [], mode = "walk";
+const phone = document.createElement("style"); // on a phone the log sits right under the table, not below the side panels
+phone.textContent = "@media (max-width:900px){.side{display:contents}.felt{order:-2}#p-log{order:-1}#p-log .log{max-height:34vh;overflow:auto}}";
+document.head.append(phone);
+const latestBox = (move, lines) => (lines.length ? `<div aria-live="polite" style="border:2px solid var(--go);border-radius:12px;padding:10px 14px;background:#0005"><div class="count">${esc(move)}</div>${lines.map((l) => `<div style="font-family:var(--prose)">${esc(l)}</div>`).join("")}</div>` : "");
+
 
 function newGame(text) {
   seed = text;
   const [st, rng] = cave(seed);
-  G = { st, rng, moves: [], seen: new Set([st.you]), path: [], result: "" };
+  G = { st, rng, moves: [], seen: new Set([st.you]), path: [], last: null };
   mode = "walk";
   frame.log(`A cave, seed “${esc(seed)}”.<br>${sense(st).map(esc).join("<br>")}`);
   render();
@@ -591,6 +596,7 @@ function move(text) {
   let told;
   try { told = act(G.st, G.rng, text); } catch (e) { return frame.refuse(e.message); }
   G.moves.push(text); G.path = []; G.seen.add(G.st.you);
+  G.last = [text, G.st.status === "open" ? told.slice(0, told.length - sense(G.st).length) : told];
   frame.log(`<b>${esc(text)}</b><br>${told.map(esc).join("<br>")}`);
   if (G.st.status !== "open") {
     sheet.unshift({ label: String(sheet.length + 1), cells: [esc(seed), String(G.moves.length), G.st.status === "won" ? "won" : "lost"] });
@@ -620,6 +626,7 @@ function render() {
       ${mark(r) ? `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="4.4" font-weight="800" fill="${mark(r) === "W" ? "#ff9b85" : "#ffd34d"}" font-family="var(--ui)">${mark(r)}</text>` : ""}</g>`;
   }).join("");
   frame.stage(`
+    ${G.last ? latestBox(...G.last) : ""}
     <form id="seedform" class="actions" style="gap:8px" autocomplete="off">
       <label class="count" for="seed">Seed</label>
       <input id="seed" value="${esc(seed)}" spellcheck="false" style="font:inherit;font-family:var(--mono);width:14ch;padding:7px 10px;border-radius:9px;border:2px solid var(--edge);background:#0004;color:var(--chalk)">
