@@ -685,6 +685,7 @@ const LORE = {
   "The Dalles": "The mountains are behind you. Only the last stretch is left.",
 };
 const ICONS = [
+  [/velociraptor/i, "🦖", "bad"],
   [/storm/i, "⛈️", "bad"], [/wheel breaks.*spare/i, "🛞", "warn"], [/wheel breaks/i, "🛞", "bad"], [/ox dies/i, "🐂", "bad"],
   [/Thieves/i, "🥷", "bad"], [/dies of the fever|starves|drowns|is dead|Nobody is left/i, "🪦", "bad"], [/falls ill/i, "🤒", "warn"],
   [/Medicine cures/i, "💊", "good"], [/Medicine doesn't/i, "💊", "warn"], [/well again/i, "🌿", "good"], [/not enough to eat/i, "🍽️", "bad"],
@@ -692,6 +693,16 @@ const ICONS = [
   [/store is open/i, "🏰", "good"], [/You pass|You reach/i, "📍", "good"], [/bring back/i, "🦌", "good"], [/bring nothing/i, "🎯", "warn"],
   [/You buy/i, "🛒", "good"], [/Snow/i, "❄️", "bad"], [/You win/i, "🏞️", "good"], [/no oxen/i, "🐂", "bad"],
 ];
+/* an Easter egg, on the page only: some fever deaths are told as the t-shirt has it. The record keeps the fever. */
+let raptorNow = false;
+function egg(l) {
+  const m = /^(\w+) dies of the fever\./.exec(l);
+  if (!m) return l;
+  let h = 0; for (const c of seed + m[1]) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+  if (!/jurassic/i.test(seed) && h % 7 !== 0) return l;
+  raptorNow = true;
+  return `${m[1]} dies of dysentery and a velociraptor attack.`;
+}
 const SEV = { good: "#9ff0b4", warn: "#ffd34d", bad: "#ff9b85" };
 const BIOMES = [[0, "#7fa650", "#5e8a3c"], [550, "#b59b5b", "#8f7a42"], [930, "#8d8a86", "#6e6c68"], [1400, "#4f7a45", "#3a5f34"]];
 const biome = (m) => BIOMES.filter(([from]) => m >= from).pop();
@@ -731,9 +742,10 @@ scene.style.width = "100%";
         .moving .wagon{animation:bump .3s ease-in-out infinite alternate} @keyframes bump{to{transform:translateY(-1.5px)}}
         .dust{opacity:0} .moving .dust{animation:dust 1s ease-out infinite} @keyframes dust{from{opacity:.7;transform:translateX(0)}to{opacity:0;transform:translateX(-34px) translateY(-6px)}}
         .rain{opacity:0;transition:opacity .6s} .storm .rain{opacity:.8} .gloom{opacity:0;transition:opacity .6s} .storm .gloom{opacity:.62}
+        .rap{opacity:0} .raptor .rap{animation:rap 1.7s ease-in forwards} @keyframes rap{0%{opacity:1;transform:translateX(0)}85%{opacity:1}100%{opacity:0;transform:translateX(-560px)}}
         .deer{opacity:0} .hunt .deer{animation:deer 1.4s ease-in-out} @keyframes deer{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(-300px)}}
         .flash{opacity:0} .hunt .flash{animation:flash 1.4s} @keyframes flash{0%,40%{opacity:0}46%{opacity:1}56%,100%{opacity:0}}
-        .snowfall{opacity:0} .snowy .snowfall{opacity:1} @media (prefers-reduced-motion:reduce){.roll{transition:none}.moving .wheel,.moving .wagon,.moving .dust,.hunt .deer,.hunt .flash{animation:none}}
+        .snowfall{opacity:0} .snowy .snowfall{opacity:1} @media (prefers-reduced-motion:reduce){.roll{transition:none}.moving .wheel,.moving .wagon,.moving .dust,.hunt .deer,.hunt .flash,.raptor .rap{animation:none}}
       </style>
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb8ee"/><stop offset="1" stop-color="#f6e7c6"/></linearGradient></defs>
       <rect width="640" height="230" fill="url(#sky)"/>${sun}
@@ -746,6 +758,7 @@ scene.style.width = "100%";
         <g class="wheel" id="sc-w2"><circle cx="22" cy="172" r="12" fill="none" stroke="#3b2a18" stroke-width="3"/><path d="M22 160v24M10 172h24M13.5 163.5l17 17M30.5 163.5l-17 17" stroke="#3b2a18" stroke-width="1.5"/></g>
         <g id="sc-oxen"></g>
       </g>
+      <g transform="translate(640,146)"><g class="rap"><g transform="scale(-1,1)"><path d="M22 -3 Q58 -8 74 6 Q50 5 22 7Z" fill="#35602f"/><ellipse cx="0" cy="0" rx="24" ry="11" fill="#3f7a38"/><path d="M-16 -6 L-28 -26 L-52 -26 L-54 -17 L-34 -9Z" fill="#3f7a38"/><path d="M-52 -26 L-54 -17 L-44 -19Z" fill="#fff"/><circle cx="-38" cy="-21" r="2.6" fill="#ffd34d"/><path d="M-6 8 L-12 26 L-20 28 M8 8 L14 26 L22 28" stroke="#2c5428" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-14 0 l-9 8 M-12 1 l-8 9" stroke="#2c5428" stroke-width="3"/></g></g></g>
       <g class="deer"><g transform="translate(560,150)"><ellipse cx="0" cy="0" rx="17" ry="8" fill="#7a5230"/><rect x="-14" y="2" width="3" height="14" fill="#5d3d22"/><rect x="10" y="2" width="3" height="14" fill="#5d3d22"/><path d="M15 -4 l8 -10 l3 3 l-6 9z" fill="#7a5230"/><path d="M22 -14 l-3 -9 M24 -13 l3 -8" stroke="#5d3d22" stroke-width="2"/></g></g>
       <circle class="flash" cx="200" cy="146" r="14" fill="#fff6b0"/>
       <rect class="gloom" width="640" height="230" fill="#26304a"/>
@@ -797,16 +810,18 @@ function move(text) {
   let told;
   try { told = act(G.st, G.rng, text); } catch (e) { return frame.refuse(e.message); }
   G.moves.push(text);
-  const shown = G.st.status === "open" ? told.slice(0, -2) : told;
+  raptorNow = false;
+  const shown = (G.st.status === "open" ? told.slice(0, -2) : told).map(egg);
   G.last = [text, cards(shown), G.st.day - before];
   for (const l of shown) {
-    const m = /^(\w+) (dies of the fever|starves|is swept away and drowns)\./.exec(l);
-    if (m) G.graves.push({ name: m[1], how: m[2].replace("is swept away and drowns", "drowned").replace("dies of the fever", "fever").replace("starves", "hunger"), when: dateOf(G.st.day - 1) });
+    const m = /^(\w+) (dies of the fever|dies of dysentery and a velociraptor attack|starves|is swept away and drowns)\./.exec(l);
+    if (m) G.graves.push({ name: m[1], how: m[2].replace("is swept away and drowns", "drowned").replace("dies of the fever", "fever").replace("dies of dysentery and a velociraptor attack", "dysentery and a velociraptor attack").replace("starves", "hunger"), when: dateOf(G.st.day - 1) });
   }
   const landmark = shown.map((l) => /^You (?:reach|pass) (.+?)\./.exec(l)).filter(Boolean).map((m) => m[1]).pop();
   G.lore = landmark && LORE[landmark] ? `${landmark}: ${LORE[landmark]}` : "";
   scene.classList.toggle("storm", shown.some((l) => /storm/i.test(l)));
   if (text === "hunt") flashClass("hunt", 1500);
+  if (raptorNow) flashClass("raptor", 1900);
   placeScene(G.st);
   frame.log(`<b>${esc(text)}</b><br>${shown.map(esc).join("<br>") || "…"}`);
   if (G.st.status !== "open") {
