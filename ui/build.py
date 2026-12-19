@@ -67,6 +67,7 @@ def lay(src: str, out: str, data, whole: bool = False) -> None:
     text = (HERE / src).read_text()
     assert text.count(MARK) == 1, f"{src}: needs one {MARK}"
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    text = text.replace("/*__SEASON__*/", (HERE / "tables" / "season.js").read_text())
     (HERE / out).write_text((HEAD if whole else "") + text.replace(MARK, blob))
 
 
@@ -197,6 +198,7 @@ def table_page(g: dict, lid: dict, also: list, extra: dict | None = None, out: s
     assert "</script" not in script, f"{g['id']}.js: no </script inside"
     kind = lid.get("deckKind")
     data = {**g, **lid, "also": also, "decks": [d for d in decks() if d["kind"] == kind] if kind else [], **(extra or {})}
+    frame = frame.replace("/*__SEASON__*/", (HERE / "tables" / "season.js").read_text())
     text = frame.replace("/*__TITLE__*/", f"{lid['name']} · Die-Namic").replace("/*__GAME_SCRIPT__*/", script)
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     assert text.count(MARK) == 1

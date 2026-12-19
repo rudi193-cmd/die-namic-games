@@ -208,6 +208,11 @@ const ICONS = [
   [/store is open/i, "🏰", "good"], [/You pass|You reach/i, "📍", "good"], [/bring back/i, "🦌", "good"], [/bring nothing/i, "🎯", "warn"],
   [/You buy/i, "🛒", "good"], [/Snow/i, "❄️", "bad"], [/You win/i, "🏞️", "good"], [/no oxen/i, "🐂", "bad"],
 ];
+/* Easter eggs, on the page only: each of the ten has a habit, and the dead get a stone that says so. */
+const QUIRK = { Ada: "read the whole manual", Ben: "packed a banjo", Clara: "kept the ledger", Dev: "wanted to take the shortcut", Eli: "has been on this trail before",
+  Fay: "brought a very good rock", Gus: "named the oxen", Hana: "never lost the map", Ira: "forgot the spare part", Jo: "was far too keen to ford" };
+const AFTER = { fever: "Should have rested.", hunger: "Packed light.", drowned: "Tried to ford it.", "dysentery and a velociraptor attack": "Dysentery and a velociraptor attack." };
+const epitaph = (g) => `${g.name}, who ${QUIRK[g.name] || "did their best"}. ${AFTER[g.how] || ""}`.trim();
 /* an Easter egg, on the page only: some fever deaths are told as the t-shirt has it. The record keeps the fever. */
 let raptorNow = false;
 function egg(l) {
@@ -265,7 +270,7 @@ scene.style.width = "100%";
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb8ee"/><stop offset="1" stop-color="#f6e7c6"/></linearGradient></defs>
       <rect width="640" height="230" fill="url(#sky)"/>${sun}
       <g class="roll" id="sc-far">${farHills.join("")}</g>
-      <g class="roll" id="sc-near">${ground}${marks}${trees.join("")}<path d="M-400 176 H${W}" stroke="#00000033" stroke-width="3" stroke-dasharray="14 12"/></g>
+      <g class="roll" id="sc-near">${ground}${marks}${trees.join("")}<g id="sc-graves"></g><path d="M-400 176 H${W}" stroke="#00000033" stroke-width="3" stroke-dasharray="14 12"/></g>
       <g class="wagon" id="sc-wagon" transform="translate(170,0)">
         <g class="dust"><circle cx="-34" cy="170" r="5" fill="#d8c9a0"/><circle cx="-20" cy="172" r="4" fill="#d8c9a0"/></g>
         <path d="M-34 162 v-34 q34 -34 68 0 v34Z" fill="#f2ead8" stroke="#7a5a30" stroke-width="2"/><rect x="-36" y="158" width="72" height="9" fill="#8a5a2b"/>
@@ -303,6 +308,11 @@ function placeScene(st, o = {}) {
   }
   sceneMiles = st.miles;
 }
+function drawGraves() { // a stone beside the road where each of the dead fell
+  const at = {};
+  sceneEl("sc-graves").innerHTML = G.graves.map((g) => { const k = (at[g.miles] = (at[g.miles] || 0) + 1) - 1, x = 170 + g.miles * SC + 54 + k * 9;
+    return `<g transform="translate(${x},176)"><title>${esc(epitaph(g))}</title><path d="M-5 0 v-13 a5 5 0 0 1 10 0 v13z" fill="#b9b4a6" stroke="#6c675b"/><path d="M0 -12 v8 M-3 -9 h6" stroke="#6c675b" stroke-width="1.5"/></g>`; }).join("");
+}
 function flashClass(cls, ms) { scene.classList.remove(cls); void scene.offsetWidth; scene.classList.add(cls); setTimeout(() => scene.classList.remove(cls), ms); }
 
 /* ---- the trip ---- */
@@ -310,6 +320,7 @@ function newTrip(text) {
   seed = text;
   const [st, rng] = start(seed);
   G = { st, rng, moves: [], last: null, graves: [], lore: "" };
+  drawGraves();
   want = { ...KIT };
   scene.classList.remove("storm", "hunt");
   placeScene(st, { snap: true });
@@ -330,8 +341,9 @@ function move(text) {
   G.last = [text, cards(shown), G.st.day - before];
   for (const l of shown) {
     const m = /^(\w+) (dies of the fever|dies of dysentery and a velociraptor attack|starves|is swept away and drowns)\./.exec(l);
-    if (m) G.graves.push({ name: m[1], how: m[2].replace("is swept away and drowns", "drowned").replace("dies of the fever", "fever").replace("dies of dysentery and a velociraptor attack", "dysentery and a velociraptor attack").replace("starves", "hunger"), when: dateOf(G.st.day - 1) });
+    if (m) G.graves.push({ name: m[1], how: m[2].replace("is swept away and drowns", "drowned").replace("dies of the fever", "fever").replace("dies of dysentery and a velociraptor attack", "dysentery and a velociraptor attack").replace("starves", "hunger"), when: dateOf(G.st.day - 1), miles: G.st.miles });
   }
+  drawGraves();
   const landmark = shown.map((l) => /^You (?:reach|pass) (.+?)\./.exec(l)).filter(Boolean).map((m) => m[1]).pop();
   G.lore = landmark && LORE[landmark] ? `${landmark}: ${LORE[landmark]}` : "";
   scene.classList.toggle("storm", shown.some((l) => /storm/i.test(l)));
@@ -363,7 +375,7 @@ function render() {
   const faces = st.people.map((p, i) => {
     const grave = G.graves.find((g) => g.name === p.name);
     const col = !p.alive ? "#6b6b66" : p.ill ? "#ffb347" : "#9ff0b4";
-    return `<div style="display:grid;justify-items:center;gap:3px;min-width:58px" title="${esc(p.name)}${p.alive ? (p.ill ? ", ill" : ", well") : grave ? `, died of ${grave.how}, ${grave.when}` : ", gone"}">
+    return `<div style="display:grid;justify-items:center;gap:3px;min-width:58px" title="${esc(p.name)}, who ${esc(QUIRK[p.name] || "did their best")}${p.alive ? (p.ill ? ", ill" : ", well") : grave ? `, died of ${grave.how}, ${grave.when}` : ", gone"}">
       <div style="width:44px;height:44px;border-radius:50%;border:3px solid ${col};display:grid;place-items:center;font-weight:800;font-size:1.1rem;background:#0005;${p.alive ? "" : "opacity:.6"}">${p.alive ? esc(p.name[0]) : "✝"}</div>
       <div style="font-size:.78rem;${p.alive ? "" : "text-decoration:line-through;color:var(--chalk-faint)"}">${esc(p.name)}${i === 0 ? " ★" : ""}</div>
       <div style="font-size:.7rem;color:${col}">${p.alive ? (p.ill ? "ill" : "well") : grave ? esc(grave.how) : "gone"}</div></div>`;
@@ -395,7 +407,7 @@ function render() {
       <button class="btn ghost" data-do="hunt" ${st.ammo ? "" : "disabled"}>Hunt</button></div>`;
   const tally = done ? (() => {
     const left = alive(st).length, score = left * 400 + Math.floor(st.cash / 100) + Math.floor(st.food / 10) + st.oxen * 20 + (st.status === "won" ? 500 : 0);
-    const stones = G.graves.map((g) => `<div style="font-family:var(--prose)">✝ ${esc(g.name)}, ${esc(g.how)}, ${esc(g.when)}</div>`).join("");
+    const stones = G.graves.map((g) => `<div style="font-family:var(--prose)">✝ ${esc(epitaph(g))} <span class="count">${esc(g.when)}</span></div>`).join("");
     return `<div style="border:2px solid ${st.status === "won" ? "#9ff0b4" : "#ff9b85"};border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:#0006">
       <div style="font-family:var(--lid-font);font-size:1.4rem">${st.status === "won" ? "You made it." : "The trail ends here."}</div>
       <div style="font-family:var(--prose)">${st.status === "won" ? `${left} of ${PARTY} reached the valley on ${esc(dateOf(st.day))}, after ${st.day} days.` : `${esc(dateOf(st.day))}, mile ${st.miles}. ${left} of ${PARTY} still alive.`}</div>
