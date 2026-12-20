@@ -67,6 +67,7 @@ def lay(src: str, out: str, data, whole: bool = False) -> None:
     text = (HERE / src).read_text()
     assert text.count(MARK) == 1, f"{src}: needs one {MARK}"
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    text = text.replace("/*__SEASON__*/", (HERE / "tables" / "season.js").read_text())
     (HERE / out).write_text((HEAD if whole else "") + text.replace(MARK, blob))
 
 
@@ -84,6 +85,8 @@ PAGES = {
     "play-dominoes": {"name": "Dominoes", "lid": "#1f5e3b", "ink": "#fbf6e8"},
     "play-catgrid": {"name": "Catgrid", "lid": "#c4577a", "ink": "#fff0f4"},
     "play-life": {"name": "Life", "lid": "#111a14", "ink": "#9ff0b4"},
+    "play-wumpus": {"name": "Wumpus", "lid": "#4a2c5e", "ink": "#ffe9a8"},
+    "play-trail": {"name": "The Trail", "lid": "#8a4b1f", "ink": "#fff1d6"},
 }
 
 
@@ -195,6 +198,7 @@ def table_page(g: dict, lid: dict, also: list, extra: dict | None = None, out: s
     assert "</script" not in script, f"{g['id']}.js: no </script inside"
     kind = lid.get("deckKind")
     data = {**g, **lid, "also": also, "decks": [d for d in decks() if d["kind"] == kind] if kind else [], **(extra or {})}
+    frame = frame.replace("/*__SEASON__*/", (HERE / "tables" / "season.js").read_text())
     text = frame.replace("/*__TITLE__*/", f"{lid['name']} · Die-Namic").replace("/*__GAME_SCRIPT__*/", script)
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     assert text.count(MARK) == 1

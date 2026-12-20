@@ -77,6 +77,19 @@ def now_after(box: Path) -> str:
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+
+def received_as(line: str) -> str:
+    """The verdict a `share receive` line gives, in the words the received row
+    keeps: it says whether the package holds ("holds", "holds, but not for
+    you", "does not hold"); older shares said good, not-for-you or broken."""
+    said = line.strip()
+    for tail, verdict in (("does not hold", "broken"), ("not for you", "not-for-you"),
+                          ("holds", "good"), ("good", "good"), ("not-for-you", "not-for-you"),
+                          ("broken", "broken")):  # fmt: skip
+        if said.endswith(tail):
+            return verdict
+    return said.split()[-1]
+
 class Follower:
     def __init__(self, night: Path, person: str, to: Path, every: int):
         self.night, self.person, self.to, self.every = night, person, to, every
@@ -144,7 +157,7 @@ class Follower:
             return f"{pkg.name}: refused by share ({(got.stderr or got.stdout).strip()[:120]})"  # fmt: skip
         if first.startswith("already received"):  # the same package again: said once
             return f"{pkg.name}: {first}, at {tid}"
-        verdict = first.split()[-1]
+        verdict = received_as(first)
         why = [ln.strip() for ln in got.stdout.splitlines()[1:] if ln.startswith("  ") and verdict != "good"]  # fmt: skip
         tj = self.night / tid / "table.json"
         table = json.loads(tj.read_text(encoding="utf-8"))

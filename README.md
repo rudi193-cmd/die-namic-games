@@ -58,7 +58,7 @@ proposed in `stores/decisions/proposed.json`.
   play- family: play-backgammon, play-bureau, play-catgrid, play-checkers,
   play-crazy-eights, play-dice, play-dice5e, play-hearts, play-horoscope,
   play-liars-dice, play-life, play-odds, play-quiz, play-tarot,
-  play-ten-thousand. the-table's
+  play-ten-thousand, play-trail, play-wumpus. the-table's
   games came out of the table into willow, one add-on each, and are pinned
   back here. Each is a willow add-on and stays
   in willow; its folder says what it is, how to play it, and where it came

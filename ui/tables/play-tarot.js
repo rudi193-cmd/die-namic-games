@@ -39,6 +39,11 @@ function tarotCard(d, i, shown) {
   return `<div style="${base};background:#f8efd8;color:${tint};border:2px solid #d9c48f;${d.reversed ? "transform:rotate(180deg)" : ""}" role="img" aria-label="${esc(c.name)}${d.reversed ? ", reversed" : ""}">${face(c)}</div>`;
 }
 
+/* Easter eggs, on the page only: two cards get a wink. The draw is unchanged, and what a card means is still yours. */
+const wink = (c) => (c.name === "The Fool" ? `<span class="dog" aria-hidden="true" title="A small dog, unasked">🐕</span>` : c.name === "Death" ? `<span class="count" style="font-style:italic">(not literal)</span>` : "");
+const dogCss = document.createElement("style");
+dogCss.textContent = ".dog{display:inline-block;font-size:1.5rem;animation:dog .7s ease-in-out infinite alternate}@keyframes dog{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-9px) rotate(6deg)}}@media (prefers-reduced-motion:reduce){.dog{animation:none}}";
+document.head.append(dogCss);
 let size = 3, spread = [], shown = 0, draws = 0, busy = false;
 
 async function draw() {
@@ -53,7 +58,7 @@ async function draw() {
 function render() {
   frame.status(spread.length ? (busy ? "Turning them over…" : `${spread.length} card${spread.length > 1 ? "s" : ""}, read left to right.`) : "Choose how many cards, then draw.");
   frame.stage(spread.length
-    ? `<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:10px 0">${spread.map((d, i) => `<div style="display:grid;gap:8px;justify-items:center"><span class="count">${i + 1}</span>${tarotCard(d, i, i < shown)}<span class="count" style="min-height:1.2em">${i < shown ? (d.reversed ? "reversed" : "upright") : ""}</span></div>`).join("")}</div>`
+    ? `<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:10px 0">${spread.map((d, i) => `<div style="display:grid;gap:8px;justify-items:center"><span class="count">${i + 1}</span>${tarotCard(d, i, i < shown)}<span class="count" style="min-height:1.2em">${i < shown ? (d.reversed ? "reversed" : "upright") : ""}</span>${i < shown ? wink(d.card) : ""}</div>`).join("")}</div>`
     : `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px 0">${[0, 1, 2].map((i) => tarotCard({ card: DECK[0] }, i, false)).join("")}</div>`);
   frame.actions(`<div role="group" aria-label="How many cards" style="display:flex;gap:6px">${SIZES.map((n) => `<button class="toggle" style="border-color:var(--edge)" data-size="${n}" aria-pressed="${n === size}">${n}</button>`).join("")}</div>
     <button class="btn" data-do="draw" ${busy ? "disabled" : ""}>${spread.length ? "Draw again" : "Draw"} ${size}</button>`);
