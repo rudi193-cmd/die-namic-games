@@ -786,7 +786,7 @@ function placeScene(st, o = {}) {
   near.style.transform = `translateX(${-st.miles * SC}px)`;
   if (o.snap) { void near.getBoundingClientRect(); scene.classList.remove("snap"); }
   drawOxen(st.oxen);
-  scene.classList.toggle("snowy", st.status === "open" && st.day >= SNOW - 14);
+  scene.classList.toggle("snowy", (st.status === "open" && st.day >= SNOW - 14) || (G && G.snowed));
   if (st.miles !== sceneMiles) {
     scene.classList.add("moving"); clearTimeout(placeScene.t);
     placeScene.t = setTimeout(() => scene.classList.remove("moving"), o.snap ? 0 : 1600);
@@ -804,7 +804,7 @@ function flashClass(cls, ms) { scene.classList.remove(cls); void scene.offsetWid
 function newTrip(text) {
   seed = text;
   const [st, rng] = start(seed);
-  G = { st, rng, moves: [], last: null, graves: [], lore: "" };
+  G = { st, rng, moves: [], last: null, graves: [], lore: "", snowed: false };
   drawGraves();
   want = { ...KIT };
   scene.classList.remove("storm", "hunt");
@@ -828,6 +828,7 @@ function move(text) {
     const m = /^(\w+) (dies of the fever|dies of dysentery and a velociraptor attack|starves|is swept away and drowns)\./.exec(l);
     if (m) G.graves.push({ name: m[1], how: m[2].replace("is swept away and drowns", "drowned").replace("dies of the fever", "fever").replace("dies of dysentery and a velociraptor attack", "dysentery and a velociraptor attack").replace("starves", "hunger"), when: dateOf(G.st.day - 1), miles: G.st.miles });
   }
+  G.snowed = shown.some((l) => /^Snow closes the trail/.test(l));
   drawGraves();
   const landmark = shown.map((l) => /^You (?:reach|pass) (.+?)\./.exec(l)).filter(Boolean).map((m) => m[1]).pop();
   G.lore = landmark && LORE[landmark] ? `${landmark}: ${LORE[landmark]}` : "";
@@ -894,9 +895,9 @@ function render() {
     const left = alive(st).length, score = left * 400 + Math.floor(st.cash / 100) + Math.floor(st.food / 10) + st.oxen * 20 + (st.status === "won" ? 500 : 0);
     const stones = G.graves.map((g) => `<div style="font-family:var(--prose)">✝ ${esc(epitaph(g))} <span class="count">${esc(g.when)}</span></div>`).join("");
     return `<div style="border:2px solid ${st.status === "won" ? "#9ff0b4" : "#ff9b85"};border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:#0006">
-      <div style="font-family:var(--lid-font);font-size:1.4rem">${st.status === "won" ? "You made it." : "The trail ends here."}</div>
+      <div style="font-family:var(--lid-font);font-size:1.4rem">${st.status === "won" ? "You made it." : G.snowed ? "Snowed in." : "The trail ends here."}</div>
       <div style="font-family:var(--prose)">${st.status === "won" ? `${left} of ${PARTY} reached the valley on ${esc(dateOf(st.day))}, after ${st.day} days.` : `${esc(dateOf(st.day))}, mile ${st.miles}. ${left} of ${PARTY} still alive.`}</div>
-      ${stones}<div class="count">A tally for fun, not kept: ${score} points.</div></div>`;
+      ${G.snowed ? `<div style="font-family:var(--prose);font-style:italic">Snow has closed the trail, and you winter at mile ${st.miles}. Next time, leave in March.</div>` : ""}${stones}<div class="count">A tally for fun, not kept: ${score} points.</div></div>`;
   })() : "";
   frame.stage(`
     <form id="seedform" class="actions" style="gap:8px" autocomplete="off">
